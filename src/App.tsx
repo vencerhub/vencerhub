@@ -14,6 +14,7 @@ import { SERVICES_DATA } from './constants/servicesData';
 import { Check, Menu, X, Instagram, Camera, ShieldCheck, MessageCircle } from 'lucide-react';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
+import { SindicoPage } from './pages/sindico/SindicoPage';
 
 const Navigation = ({ onOpenLead }: { onOpenLead?: () => void }) => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -263,6 +264,9 @@ export default function App() {
             </PublicLayout>
           }
         />
+
+        {/* ── Landing Page Síndico (standalone, sem nav/footer padrão) ─────── */}
+        <Route path="/sindico" element={<SindicoPage />} />
 
       </Routes>
     </BrowserRouter>
