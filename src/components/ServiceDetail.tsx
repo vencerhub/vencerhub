@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ChevronLeft, CheckCircle2, MessageSquare, ArrowRight, Camera } from 'lucide-react';
+import { ChevronLeft, CheckCircle2, MessageSquare, ArrowRight, Camera, Radio } from 'lucide-react';
 import { SERVICES_DATA } from '../constants/servicesData';
+import { AssembleiaSection } from './AssembleiaSection';
 
 export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
   const { serviceId } = useParams();
@@ -33,7 +34,7 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
            />
            <div className="absolute inset-0 bg-gradient-to-b from-transparent to-bg-dark" />
         </div>
-                <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 text-center">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 md:px-10 text-center">
            <motion.div
              initial={{ opacity: 0, y: 20 }}
              animate={{ opacity: 1, y: 0 }}
@@ -45,7 +46,11 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
              initial={{ opacity: 0, y: 30 }}
              animate={{ opacity: 1, y: 0 }}
              transition={{ delay: 0.1 }}
-             className="text-6xl md:text-9xl font-black uppercase italic tracking-tighter leading-none mb-6"
+             className={`font-black uppercase italic tracking-tighter leading-tight mb-6 ${
+               service.id === 'live-stream' || service.title.length > 14
+                 ? 'text-4xl sm:text-6xl md:text-7xl lg:text-8xl'
+                 : 'text-5xl sm:text-7xl md:text-8xl lg:text-9xl'
+             }`}
            >
              {service.title}
            </motion.h1>
@@ -111,6 +116,28 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
                   <Camera className="w-5 h-5 group-hover:scale-110 transition-transform" />
                   Acesse nossas coberturas ao vivo no Fotto →
                 </a>
+              )}
+
+              {/* Assembleia Inteligente CTA - for live-stream service */}
+              {service.id === 'live-stream' && (
+                <Link
+                  to="/sindico"
+                  className="mt-6 w-full flex flex-col sm:flex-row items-center justify-between gap-4 p-6 border-2 border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/15 text-white transition-all group shadow-[0_0_30px_rgba(16,185,129,0.15)] rounded-none"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 shrink-0">
+                      <Radio className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400">Exclusivo para Condomínios</span>
+                      <h4 className="text-base font-black uppercase italic text-white">Assembleia Inteligente</h4>
+                      <p className="text-xs text-zinc-400">Estrutura completa para assembleias presenciais, híbridas e online</p>
+                    </div>
+                  </div>
+                  <span className="text-xs font-black uppercase tracking-wider text-emerald-400 group-hover:translate-x-1 transition-transform flex items-center gap-1 shrink-0">
+                    Ver Solução <ArrowRight className="w-4 h-4" />
+                  </span>
+                </Link>
               )}
            </div>
 
@@ -234,6 +261,11 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
         </section>
       )}
       </section>
+
+      {/* Assembleia Inteligente Section - for live-stream */}
+      {service.id === 'live-stream' && (
+        <AssembleiaSection />
+      )}
 
       {/* Portfolio Section */}
       {service.portfolio && service.portfolio.length > 0 && (

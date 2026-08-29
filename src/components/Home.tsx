@@ -22,17 +22,21 @@ export const Home = ({ onOpenLead }: { onOpenLead?: () => void }) => {
       
       <Hero onOpenLead={onOpenLead} />
       
+      {/* O Ecossistema / Ecossistema de Negócios */}
       <AboutUs />
 
-      <TeamSection />
+      {/* Soluções para Escala Digital */}
+      <ServicesList />
 
       <PainPoints />
 
+      {/* DNA VencerHub */}
       <div className="bg-bg-card section-slant py-32 relative z-10">
         <Benefits />
       </div>
 
-      <ServicesList />
+      {/* Equipe (abaixo do DNA VencerHub) */}
+      <TeamSection />
 
       {/* Fotto Quick Access Banner */}
       <section className="py-12 bg-black border-t border-b border-amber-500/20 relative overflow-hidden">

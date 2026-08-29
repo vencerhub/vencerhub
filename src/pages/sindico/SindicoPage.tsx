@@ -2,7 +2,12 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Camera, Mic, Monitor, Video, Users, Shield, CheckCircle, Wifi,
   ArrowRight, MessageCircle, Star, Clock, X, Menu,
-  ThumbsUp, ChevronDown, Zap, AlertTriangle, Heart, TrendingUp
+  ChevronDown, Zap, AlertTriangle, Radio, Building2, Building,
+  Home, Briefcase, FileText, Calendar, Globe, Compass,
+  User, CheckCircle2, ShieldCheck, Film, CheckSquare, Sparkles,
+  HelpCircle, UserX, WifiOff, ShieldAlert, FileQuestion, Eye,
+  VolumeX, MonitorOff, AlertOctagon, UserMinus, XCircle, Award,
+  Quote, UserCheck, Layers, CalendarDays
 } from 'lucide-react';
 import { CONFIG, buildWhatsAppUrl, track } from './config';
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
@@ -21,58 +26,58 @@ interface QuizAnswers {
 const QUIZ_STEPS = [
   {
     id: 'profile',
-    emoji: '👤',
+    icon: User,
     question: 'Qual é o seu perfil?',
     options: [
-      { label: 'Síndico morador', emoji: '🏠' },
-      { label: 'Síndico profissional', emoji: '💼' },
-      { label: 'Administradora', emoji: '🏢' },
-      { label: 'Assessor condominial', emoji: '📋' },
+      { label: 'Síndico morador', icon: Home },
+      { label: 'Síndico profissional', icon: Briefcase },
+      { label: 'Administradora', icon: Building2 },
+      { label: 'Assessor condominial', icon: FileText },
     ],
   },
   {
     id: 'units',
-    emoji: '🏗️',
+    icon: Building,
     question: 'Quantas unidades tem o seu condomínio?',
     options: [
-      { label: 'Até 50 unidades', emoji: '🏘️' },
-      { label: '51 a 100 unidades', emoji: '🏢' },
-      { label: '101 a 200 unidades', emoji: '🏙️' },
-      { label: 'Mais de 200 unidades', emoji: '🌆' },
+      { label: 'Até 50 unidades', icon: Home },
+      { label: '51 a 100 unidades', icon: Building2 },
+      { label: '101 a 200 unidades', icon: Building },
+      { label: 'Mais de 200 unidades', icon: Layers },
     ],
   },
   {
     id: 'deadline',
-    emoji: '📅',
+    icon: Calendar,
     question: 'Quando é sua próxima assembleia?',
     options: [
-      { label: 'Nos próximos 30 dias', emoji: '🔥' },
-      { label: 'Entre 30 e 60 dias', emoji: '⏰' },
-      { label: 'Entre 60 e 90 dias', emoji: '📆' },
-      { label: 'Ainda estou planejando', emoji: '💭' },
+      { label: 'Nos próximos 30 dias', icon: Zap },
+      { label: 'Entre 30 e 60 dias', icon: Clock },
+      { label: 'Entre 60 e 90 dias', icon: CalendarDays },
+      { label: 'Ainda estou planejando', icon: HelpCircle },
     ],
   },
   {
     id: 'format',
-    emoji: '📡',
+    icon: Radio,
     question: 'Como você pretende fazer essa assembleia?',
     options: [
-      { label: 'Presencial', emoji: '🏛️' },
-      { label: 'Híbrida (presencial + online)', emoji: '💻' },
-      { label: '100% online', emoji: '🌐' },
-      { label: 'Ainda não decidi', emoji: '🤔' },
+      { label: 'Presencial', icon: Users },
+      { label: 'Híbrida (presencial + online)', icon: Monitor },
+      { label: '100% online', icon: Globe },
+      { label: 'Ainda não decidi', icon: Compass },
     ],
   },
   {
     id: 'challenge',
-    emoji: '😓',
+    icon: AlertTriangle,
     question: 'Qual é sua maior dor nessa assembleia?',
     options: [
-      { label: 'Poucos moradores participam', emoji: '😔' },
-      { label: 'Medo de problema técnico na hora', emoji: '😨' },
-      { label: 'Preciso operar tudo sozinho', emoji: '😤' },
-      { label: 'Votação e registro bagunçado', emoji: '📝' },
-      { label: 'Quero mais transparência', emoji: '🔍' },
+      { label: 'Poucos moradores participam', icon: UserX },
+      { label: 'Medo de problema técnico na hora', icon: WifiOff },
+      { label: 'Preciso operar tudo sozinho', icon: ShieldAlert },
+      { label: 'Votação e registro bagunçado', icon: FileQuestion },
+      { label: 'Quero mais transparência', icon: Eye },
     ],
   },
 ];
@@ -82,24 +87,24 @@ function getResult(answers: QuizAnswers) {
   const isUrgent = answers.deadline === 'Nos próximos 30 dias';
   const challenge = answers.challenge || '';
 
-  const solutions: { icon: string; title: string; desc: string }[] = [];
+  const solutions: { icon: React.ElementType; title: string; desc: string }[] = [];
 
   if (challenge.includes('poucos') || challenge.includes('participam')) {
-    solutions.push({ icon: '📡', title: 'Transmissão profissional', desc: 'Moradores que não podem ir participam de qualquer lugar, sem se perder.' });
-    solutions.push({ icon: '🗳️', title: 'Votação facilitada', desc: 'Presenciais e remotos votam com simplicidade, sem confusão.' });
+    solutions.push({ icon: Radio, title: 'Transmissão profissional', desc: 'Moradores que não podem ir participam de qualquer lugar, sem se perder.' });
+    solutions.push({ icon: CheckSquare, title: 'Votação facilitada', desc: 'Presenciais e remotos votam com simplicidade, sem confusão.' });
   } else if (challenge.includes('técnico') || challenge.includes('problema')) {
-    solutions.push({ icon: '🎬', title: 'Equipe técnica presencial', desc: 'Nossa equipe cuida de tudo: câmera, áudio, transmissão. Você não precisa se preocupar.' });
-    solutions.push({ icon: '🎤', title: 'Áudio e vídeo profissional', desc: 'Todo mundo ouve e enxerga sem chiado, tela preta ou "não consegui entrar".' });
+    solutions.push({ icon: Video, title: 'Equipe técnica presencial', desc: 'Nossa equipe cuida de tudo: câmera, áudio, transmissão. Você não precisa se preocupar.' });
+    solutions.push({ icon: Mic, title: 'Áudio e vídeo profissional', desc: 'Todo mundo ouve e enxerga sem chiado, tela preta ou problemas de conexão.' });
   } else if (challenge.includes('sozinho') || challenge.includes('operar')) {
-    solutions.push({ icon: '🤝', title: 'A Vencer assume a operação', desc: 'Você conduz as decisões. A Vencer cuida da tecnologia do início ao fim.' });
-    solutions.push({ icon: '🛡️', title: 'Suporte técnico total', desc: 'Se algo der errado, temos plano B. Você foca no que importa.' });
+    solutions.push({ icon: Users, title: 'A Vencer assume a operação', desc: 'Você conduz as decisões. A Vencer cuida da tecnologia do início ao fim.' });
+    solutions.push({ icon: ShieldCheck, title: 'Suporte técnico total', desc: 'Se algo der errado, temos plano B. Você foca no que importa.' });
   } else if (challenge.includes('Votação') || challenge.includes('registro')) {
-    solutions.push({ icon: '🗳️', title: 'Votação organizada', desc: 'Registro claro de cada voto, sem briga depois.' });
-    solutions.push({ icon: '🎥', title: 'Gravação da assembleia', desc: 'Tudo gravado para consulta, ata e transparência.' });
+    solutions.push({ icon: CheckSquare, title: 'Votação organizada', desc: 'Registro claro de cada voto, com precisão e transparência.' });
+    solutions.push({ icon: Film, title: 'Gravação da assembleia', desc: 'Tudo gravado em alta definição para consulta, ata e transparência.' });
   } else {
-    solutions.push({ icon: '🎬', title: 'Operação técnica completa', desc: 'Câmeras, áudio, transmissão operados por profissionais.' });
-    solutions.push({ icon: '🤝', title: 'Equipe dedicada', desc: 'Profissionais presentes durante toda a assembleia.' });
-    solutions.push({ icon: '🎥', title: 'Gravação e registro', desc: 'Transparência e documentação para prestação de contas.' });
+    solutions.push({ icon: Video, title: 'Operação técnica completa', desc: 'Câmeras, áudio e transmissão operados por profissionais.' });
+    solutions.push({ icon: Users, title: 'Equipe dedicada', desc: 'Profissionais presentes durante toda a assembleia.' });
+    solutions.push({ icon: Film, title: 'Gravação e registro', desc: 'Transparência e documentação para prestação de contas.' });
   }
 
   return { solutions: solutions.slice(0, 3), isUrgent };
@@ -137,10 +142,12 @@ function Counter({ target, suffix = '' }: { target: number; suffix?: string }) {
 }
 
 // ─── Pain Card ────────────────────────────────────────────────────────────────
-function PainCard({ emoji, text, sub }: { emoji: string; text: string; sub: string }) {
+function PainCard({ icon: Icon, text, sub }: { icon: React.ElementType; text: string; sub: string }) {
   return (
-    <div className="bg-white rounded-2xl border border-zinc-200 p-5 flex flex-col gap-2 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
-      <span className="text-2xl">{emoji}</span>
+    <div className="bg-white rounded-2xl border border-zinc-200 p-5 flex flex-col gap-3 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200">
+      <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-200/60 flex items-center justify-center text-red-500 shrink-0">
+        <Icon className="w-5 h-5" />
+      </div>
       <p className="text-sm font-bold text-zinc-800 leading-snug">{text}</p>
       <p className="text-xs text-zinc-500 leading-relaxed">{sub}</p>
     </div>
@@ -148,11 +155,11 @@ function PainCard({ emoji, text, sub }: { emoji: string; text: string; sub: stri
 }
 
 // ─── Step Visual ─────────────────────────────────────────────────────────────
-function StepCard({ n, emoji, title, desc }: { n: string; emoji: string; title: string; desc: string }) {
+function StepCard({ n, icon: Icon, title, desc }: { n: string; icon: React.ElementType; title: string; desc: string }) {
   return (
     <div className="flex items-start gap-4">
-      <div className="shrink-0 w-11 h-11 rounded-2xl bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center">
-        <span className="text-lg">{emoji}</span>
+      <div className="shrink-0 w-11 h-11 rounded-2xl bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center text-emerald-600">
+        <Icon className="w-5 h-5" />
       </div>
       <div>
         <p className="text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-0.5">Etapa {n}</p>
@@ -201,8 +208,8 @@ function AssemblyIllustration() {
         <div className="absolute top-10 left-3 right-3 bottom-14 rounded-xl bg-zinc-800/60 border border-white/5 flex items-center justify-center">
           {/* Speaker avatar */}
           <div className="flex flex-col items-center gap-2">
-            <div className="w-14 h-14 rounded-full bg-emerald-500/20 border-2 border-emerald-500/50 flex items-center justify-center">
-              <span className="text-2xl">👤</span>
+            <div className="w-12 h-12 rounded-full bg-emerald-500/20 border-2 border-emerald-500/50 flex items-center justify-center text-emerald-400">
+              <User className="w-6 h-6" />
             </div>
             <div className="text-center">
               <p className="text-[10px] font-black text-white">Síndico</p>
@@ -210,16 +217,16 @@ function AssemblyIllustration() {
             </div>
           </div>
           {/* Mic indicator */}
-          <div className="absolute bottom-2 right-2 w-6 h-6 bg-emerald-500/20 border border-emerald-500/40 rounded-lg flex items-center justify-center">
-            <span className="text-[10px]">🎤</span>
+          <div className="absolute bottom-2 right-2 w-6 h-6 bg-emerald-500/20 border border-emerald-500/40 rounded-lg flex items-center justify-center text-emerald-400">
+            <Mic className="w-3.5 h-3.5" />
           </div>
         </div>
 
         {/* Bottom participants */}
         <div className="absolute bottom-2 left-3 right-3 h-10 flex items-center gap-1.5">
-          {['😊', '👍', '🏠', '📋'].map((e, i) => (
-            <div key={i} className="w-8 h-8 rounded-xl bg-zinc-800 border border-white/10 flex items-center justify-center">
-              <span className="text-sm">{e}</span>
+          {[Users, CheckCircle2, Home, FileText].map((IconComp, i) => (
+            <div key={i} className="w-8 h-8 rounded-xl bg-zinc-800 border border-white/10 flex items-center justify-center text-zinc-400">
+              <IconComp className="w-3.5 h-3.5" />
             </div>
           ))}
           <div className="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center ml-auto">
@@ -230,7 +237,7 @@ function AssemblyIllustration() {
 
       {/* Floating badges */}
       <div className="absolute -top-4 -right-4 bg-white shadow-xl border border-emerald-100 rounded-2xl px-3 py-2 flex items-center gap-2">
-        <span className="text-base">✅</span>
+        <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
         <div>
           <p className="text-[9px] font-black text-zinc-800">Votação aprovada</p>
           <p className="text-[8px] text-zinc-500">32 votos computados</p>
@@ -238,7 +245,7 @@ function AssemblyIllustration() {
       </div>
 
       <div className="absolute -bottom-4 -left-4 bg-white shadow-xl border border-zinc-100 rounded-2xl px-3 py-2 flex items-center gap-2">
-        <span className="text-base">🎥</span>
+        <Video className="w-4 h-4 text-emerald-600 shrink-0" />
         <div>
           <p className="text-[9px] font-black text-zinc-800">Gravando</p>
           <p className="text-[8px] text-zinc-500">para registro e ata</p>
@@ -253,16 +260,18 @@ function ChaosIllustration() {
   return (
     <div className="relative w-full max-w-[300px] mx-auto">
       <div className="bg-zinc-50 border-2 border-dashed border-zinc-300 rounded-3xl p-6 flex flex-col items-center gap-3">
-        <span className="text-5xl">😤</span>
+        <div className="w-12 h-12 rounded-2xl bg-red-100 border border-red-200 flex items-center justify-center text-red-600">
+          <AlertOctagon className="w-6 h-6" />
+        </div>
         <div className="space-y-2 w-full">
           {[
-            { icon: '📢', text: '"Alguém me ouvindo?"', color: 'bg-red-50 border-red-200 text-red-700' },
-            { icon: '🖥️', text: '"Câmera parou de funcionar"', color: 'bg-orange-50 border-orange-200 text-orange-700' },
-            { icon: '🤯', text: 'Síndico fazendo tudo sozinho', color: 'bg-red-50 border-red-200 text-red-700' },
-            { icon: '😴', text: '60% dos moradores ausentes', color: 'bg-zinc-100 border-zinc-200 text-zinc-600' },
+            { icon: VolumeX, text: '"Alguém me ouvindo?"', color: 'bg-red-50 border-red-200 text-red-700' },
+            { icon: MonitorOff, text: '"Câmera parou de funcionar"', color: 'bg-orange-50 border-orange-200 text-orange-700' },
+            { icon: AlertTriangle, text: 'Síndico fazendo tudo sozinho', color: 'bg-red-50 border-red-200 text-red-700' },
+            { icon: UserMinus, text: '60% dos moradores ausentes', color: 'bg-zinc-100 border-zinc-200 text-zinc-600' },
           ].map((item, i) => (
             <div key={i} className={`flex items-center gap-2 text-xs font-semibold border rounded-xl px-3 py-2 ${item.color}`}>
-              <span>{item.icon}</span>
+              <item.icon className="w-3.5 h-3.5 shrink-0" />
               <span>{item.text}</span>
             </div>
           ))}
@@ -275,6 +284,10 @@ function ChaosIllustration() {
 
 // ─── Main Page ─────────────────────────────────────────────────────────────────
 export function SindicoPage() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   // Quiz state: 0-4 = perguntas, 5 = form de captura, 6 = resultado
   const [quizOpen, setQuizOpen] = useState(false);
   const [quizStep, setQuizStep] = useState(0);
@@ -363,20 +376,19 @@ export function SindicoPage() {
   };
 
   const result = getResult(answers);
-  const isLastQuestion = quizStep === QUIZ_STEPS.length - 1;
   const isForm = quizStep === QUIZ_STEPS.length;
   const isResult = quizStep === QUIZ_STEPS.length + 1;
   const progress = isResult ? 100 : isForm ? 90 : Math.round(((quizStep) / QUIZ_STEPS.length) * 80);
 
   const buildWhatsApp = () => {
-    const msg = `Olá! Acabei de fazer o diagnóstico da Assembleia Inteligente. 
+    const msg = `Olá! Acabei de fazer o diagnóstico da Assembleia Inteligente.
 
-📋 *Meu perfil:*
-• Sou: ${answers.profile || '—'}
+*Meu perfil:*
+• Perfil: ${answers.profile || '—'}
 • Condomínio: ${formData.condo} (${answers.units || '—'})
 • Próxima assembleia: ${answers.deadline || '—'}
 • Formato: ${answers.format || '—'}
-• Maior dor: ${answers.challenge || '—'}
+• Maior desafio: ${answers.challenge || '—'}
 
 Gostaria de entender melhor como vocês podem ajudar!`;
     track('whatsapp_click');
@@ -386,31 +398,31 @@ Gostaria de entender melhor como vocês podem ajudar!`;
   return (
     <>
       {/* ── HEADER ──────────────────────────────────────────────────────────── */}
-      <header className="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-b border-zinc-200">
-        <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
+      <header className="fixed top-0 left-0 right-0 z-40 bg-[#0a0a0f]/95 backdrop-blur-md border-b border-white/10">
+        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3">
             {CONFIG.VENCER_LOGO
-              ? <img src={CONFIG.VENCER_LOGO} alt="Vencer Hub" className="h-7 w-auto" />
-              : <span className="font-black text-zinc-900 text-base tracking-tight">VENCER HUB</span>
+              ? <img src={CONFIG.VENCER_LOGO} alt="Vencer Hub" className="h-8 w-auto" />
+              : <span className="font-black text-white text-base tracking-tight">VENCER HUB</span>
             }
-            <span className="hidden sm:block text-[10px] text-zinc-400 border-l border-zinc-200 pl-2.5 leading-tight">
+            <span className="hidden sm:block text-[10px] text-zinc-400 border-l border-white/20 pl-3 leading-tight">
               no Ecossistema<br />Click Síndico
             </span>
           </div>
           <button
             onClick={() => { track('header_cta'); openQuiz(); }}
-            className="hidden sm:flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black px-4 py-2 rounded-xl transition-all"
+            className="hidden sm:flex items-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-black text-xs font-black px-4 py-2 rounded-xl transition-all shadow-lg shadow-emerald-500/20"
           >
             Diagnóstico gratuito <ArrowRight className="w-3.5 h-3.5" />
           </button>
-          <button className="sm:hidden p-1 text-zinc-500" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+          <button className="sm:hidden p-1.5 text-zinc-400 hover:text-white" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
         {mobileMenuOpen && (
-          <div className="sm:hidden px-4 pb-3 bg-white border-t border-zinc-100">
+          <div className="sm:hidden px-4 pb-4 bg-[#0a0a0f] border-t border-white/10">
             <button onClick={() => { setMobileMenuOpen(false); openQuiz(); }}
-              className="w-full mt-2 bg-emerald-500 text-black font-black py-3 rounded-xl text-sm">
+              className="w-full mt-3 bg-emerald-500 text-black font-black py-3.5 rounded-xl text-sm shadow-lg shadow-emerald-500/20">
               Diagnóstico gratuito →
             </button>
           </div>
@@ -493,8 +505,10 @@ Gostaria de entender melhor como vocês podem ajudar!`;
       {/* ── DOR EMOCIONAL ────────────────────────────────────────────────────── */}
       <section className="py-20 bg-white px-4">
         <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-5">
-            <span className="text-4xl mb-3 block">😓</span>
+          <div className="text-center mb-6">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mx-auto mb-3">
+              <AlertTriangle className="w-6 h-6" />
+            </div>
             <h2 className="text-2xl sm:text-3xl font-black text-zinc-900 mb-3 leading-tight">
               Você já passou por isso?
             </h2>
@@ -511,22 +525,22 @@ Gostaria de entender melhor como vocês podem ajudar!`;
           <div className="grid lg:grid-cols-[1fr_auto] gap-10 items-center">
             <div className="grid sm:grid-cols-2 gap-4">
               <PainCard
-                emoji="😤"
+                icon={MonitorOff}
                 text="Você tentou abrir a transmissão na hora. Não funcionou."
                 sub="Cinco minutos de atraso. Todo mundo esperando. Você no desespero."
               />
               <PainCard
-                emoji="😔"
+                icon={UserMinus}
                 text="60% dos condôminos não apareceram."
                 sub="A assembleia aconteceu, mas falta de quórum é sempre um risco real."
               />
               <PainCard
-                emoji="🤯"
+                icon={AlertOctagon}
                 text="Você estava no microfone, no computador e respondendo dúvidas ao mesmo tempo."
                 sub="Impossível conduzir bem quando você precisa operar tudo sozinho."
               />
               <PainCard
-                emoji="😰"
+                icon={VolumeX}
                 text="O áudio falhou no momento mais crítico da votação."
                 sub="Ninguém ouviu o resultado. Ficou dúvida. Teve reclamação depois."
               />
@@ -540,7 +554,7 @@ Gostaria de entender melhor como vocês podem ajudar!`;
 
           <div className="mt-10 text-center">
             <div className="inline-flex items-center gap-2.5 bg-emerald-50 border border-emerald-200 rounded-2xl px-5 py-3">
-              <span className="text-xl">💡</span>
+              <Sparkles className="w-4 h-4 text-emerald-600" />
               <p className="text-sm font-bold text-emerald-800">
                 Isso não precisa acontecer. Existe uma forma melhor.
               </p>
@@ -553,7 +567,9 @@ Gostaria de entender melhor como vocês podem ajudar!`;
       <section className="py-20 bg-zinc-950 px-4">
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <span className="text-4xl mb-3 block">🚀</span>
+            <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mx-auto mb-3">
+              <ShieldCheck className="w-6 h-6" />
+            </div>
             <h2 className="text-2xl sm:text-3xl font-black text-white mb-4 leading-tight">
               Na Assembleia Inteligente,<br />você conduz. A Vencer opera.
             </h2>
@@ -564,17 +580,19 @@ Gostaria de entender melhor como vocês podem ajudar!`;
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
             {[
-              { emoji: '🎥', label: 'Câmeras', desc: 'Captação profissional com qualidade de imagem real.' },
-              { emoji: '🎤', label: 'Áudio', desc: 'Microfones e som para todos ouvirem, sem chiado.' },
-              { emoji: '📡', label: 'Transmissão', desc: 'Moradores participam de onde estiverem.' },
-              { emoji: '🗳️', label: 'Votação', desc: 'Presenciais e remotos votam com facilidade.' },
-              { emoji: '👥', label: 'Equipe presencial', desc: 'Profissionais no local durante toda a assembleia.' },
-              { emoji: '🎬', label: 'Gravação', desc: 'Registro completo para ata e transparência.' },
-              { emoji: '🛡️', label: 'Plano B sempre pronto', desc: 'Se algo falhar, temos solução imediata.' },
-              { emoji: '😌', label: 'Síndico tranquilo', desc: 'Você foca nas decisões. Nós cuidamos do resto.' },
+              { icon: Camera, label: 'Câmeras', desc: 'Captação profissional com qualidade de imagem real.' },
+              { icon: Mic, label: 'Áudio', desc: 'Microfones e som para todos ouvirem, sem chiado.' },
+              { icon: Radio, label: 'Transmissão', desc: 'Moradores participam de onde estiverem.' },
+              { icon: CheckSquare, label: 'Votação', desc: 'Presenciais e remotos votam com facilidade.' },
+              { icon: Users, label: 'Equipe presencial', desc: 'Profissionais no local durante toda a assembleia.' },
+              { icon: Film, label: 'Gravação', desc: 'Registro completo para ata e transparência.' },
+              { icon: ShieldCheck, label: 'Plano B sempre pronto', desc: 'Se algo falhar, temos solução imediata.' },
+              { icon: CheckCircle2, label: 'Síndico tranquilo', desc: 'Você foca nas decisões. Nós cuidamos do resto.' },
             ].map((item) => (
-              <div key={item.label} className="bg-zinc-900 border border-white/8 rounded-2xl p-4 hover:border-emerald-500/40 hover:bg-emerald-500/5 transition-all group text-center">
-                <span className="text-2xl mb-3 block">{item.emoji}</span>
+              <div key={item.label} className="bg-zinc-900 border border-white/8 rounded-2xl p-5 hover:border-emerald-500/40 hover:bg-emerald-500/5 transition-all group text-center">
+                <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto mb-3 group-hover:scale-110 transition-transform">
+                  <item.icon className="w-5 h-5" />
+                </div>
                 <p className="text-xs font-black text-white mb-1.5">{item.label}</p>
                 <p className="text-[11px] text-zinc-500 leading-snug">{item.desc}</p>
               </div>
@@ -603,7 +621,7 @@ Gostaria de entender melhor como vocês podem ajudar!`;
           <div className="grid sm:grid-cols-2 gap-4">
             <div className="bg-zinc-50 border-2 border-dashed border-zinc-300 rounded-2xl p-6">
               <div className="flex items-center gap-2 mb-5">
-                <span className="text-xl">😰</span>
+                <XCircle className="w-5 h-5 text-red-500" />
                 <h3 className="text-xs font-black text-zinc-500 uppercase tracking-widest">Sem a Vencer</h3>
               </div>
               <ul className="space-y-3">
@@ -626,11 +644,11 @@ Gostaria de entender melhor como vocês podem ajudar!`;
             <div className="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-6 relative">
               <div className="absolute -top-3 left-5">
                 <span className="bg-emerald-500 text-black text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider">
-                  ✨ Com a Vencer
+                  Com a Vencer
                 </span>
               </div>
               <div className="flex items-center gap-2 mb-5 pt-2">
-                <span className="text-xl">😌</span>
+                <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                 <h3 className="text-xs font-black text-emerald-700 uppercase tracking-widest">Assembleia Inteligente</h3>
               </div>
               <ul className="space-y-3">
@@ -661,10 +679,10 @@ Gostaria de entender melhor como vocês podem ajudar!`;
             <p className="text-zinc-500">É simples. Você faz o diagnóstico, a gente cuida do resto.</p>
           </div>
           <div className="space-y-8">
-            <StepCard n="1" emoji="🩺" title="Diagnóstico gratuito" desc="Conta sobre a sua assembleia: tamanho, formato, datas. A gente entende o que faz sentido para você." />
-            <StepCard n="2" emoji="📋" title="Planejamento feito pela Vencer" desc="Organizamos equipamentos, transmissão, votação e operação — antes da data." />
-            <StepCard n="3" emoji="🎬" title="A assembleia acontece. Você conduz." desc="Nossa equipe está lá, operando tudo. Câmera, áudio, transmissão, votação. Síndico tranquilo." />
-            <StepCard n="4" emoji="🎥" title="Gravação entregue" desc="Você recebe o registro completo da assembleia — para a ata, para os moradores, para transparência." />
+            <StepCard n="1" icon={FileText} title="Diagnóstico gratuito" desc="Conta sobre a sua assembleia: tamanho, formato, datas. A gente entende o que faz sentido para você." />
+            <StepCard n="2" icon={Calendar} title="Planejamento feito pela Vencer" desc="Organizamos equipamentos, transmissão, votação e operação — antes da data." />
+            <StepCard n="3" icon={Video} title="A assembleia acontece. Você conduz." desc="Nossa equipe está lá, operando tudo. Câmera, áudio, transmissão, votação. Síndico tranquilo." />
+            <StepCard n="4" icon={Film} title="Gravação entregue" desc="Você recebe o registro completo da assembleia — para a ata, para os moradores, para transparência." />
           </div>
         </div>
       </section>
@@ -672,7 +690,9 @@ Gostaria de entender melhor como vocês podem ajudar!`;
       {/* ── DEPOIMENTO PLACEHOLDER ───────────────────────────────────────────── */}
       <section className="py-20 bg-white px-4">
         <div className="max-w-2xl mx-auto text-center">
-          <span className="text-4xl mb-4 block">💬</span>
+          <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto mb-4">
+            <Quote className="w-6 h-6" />
+          </div>
           <h2 className="text-xl font-black text-zinc-900 mb-6">O que síndicos dizem</h2>
 
           <div className="relative bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden aspect-video mb-6">
@@ -680,7 +700,9 @@ Gostaria de entender melhor como vocês podem ajudar!`;
               <iframe src={CONFIG.TESTIMONIAL_VIDEO} className="w-full h-full" allowFullScreen title="Depoimento" loading="lazy" />
             ) : (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
-                <span className="text-5xl">🎬</span>
+                <div className="w-12 h-12 rounded-2xl bg-zinc-200 flex items-center justify-center text-zinc-500">
+                  <Film className="w-6 h-6" />
+                </div>
                 <p className="text-zinc-500 text-sm font-semibold">Vídeo de depoimento</p>
                 <p className="text-zinc-400 text-xs">Configure TESTIMONIAL_VIDEO em config.ts</p>
               </div>
@@ -704,7 +726,7 @@ Gostaria de entender melhor como vocês podem ajudar!`;
         <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/50 to-transparent pointer-events-none" />
         <div className="max-w-3xl mx-auto text-center relative">
           <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-2 mb-5">
-            <span className="text-base">🎁</span>
+            <Award className="w-4 h-4 text-emerald-400" />
             <span className="text-[10px] font-black text-white uppercase tracking-widest">
               Exclusivo · Ecossistema Click Síndico
             </span>
@@ -748,7 +770,9 @@ Gostaria de entender melhor como vocês podem ajudar!`;
       {/* ── CTA FINAL ────────────────────────────────────────────────────────── */}
       <section className="py-24 bg-zinc-950 px-4">
         <div className="max-w-2xl mx-auto text-center">
-          <span className="text-5xl mb-5 block">🎯</span>
+          <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mx-auto mb-5">
+            <Sparkles className="w-7 h-7" />
+          </div>
           <h2 className="text-2xl sm:text-3xl font-black text-white mb-4">
             Sua próxima assembleia pode ser diferente.
           </h2>
@@ -818,15 +842,15 @@ Gostaria de entender melhor como vocês podem ajudar!`;
       {quizOpen && (
         <div className="fixed inset-0 z-50 bg-white flex flex-col">
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-100 shrink-0">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between px-4 py-3.5 bg-[#0a0a0f] border-b border-white/10 shrink-0">
+            <div className="flex items-center gap-2.5">
               {CONFIG.VENCER_LOGO
-                ? <img src={CONFIG.VENCER_LOGO} alt="Vencer Hub" className="h-6 opacity-70" />
-                : <span className="font-black text-zinc-800 text-sm">VENCER HUB</span>
+                ? <img src={CONFIG.VENCER_LOGO} alt="Vencer Hub" className="h-7 w-auto" />
+                : <span className="font-black text-white text-sm tracking-tight">VENCER HUB</span>
               }
-              <span className="text-xs text-zinc-400">· Diagnóstico gratuito</span>
+              <span className="text-xs text-zinc-400 border-l border-white/15 pl-2.5">Diagnóstico gratuito</span>
             </div>
-            <button onClick={closeQuiz} className="p-2 text-zinc-400 hover:text-zinc-600 rounded-xl hover:bg-zinc-100 transition-colors">
+            <button onClick={closeQuiz} className="p-1.5 text-zinc-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors">
               <X className="w-5 h-5" />
             </button>
           </div>
@@ -850,9 +874,11 @@ Gostaria de entender melhor como vocês podem ajudar!`;
                   {quizStep + 1} de {QUIZ_STEPS.length}
                 </p>
 
-                {/* Emoji */}
-                <div className="text-center mb-4">
-                  <span className="text-5xl">{QUIZ_STEPS[quizStep].emoji}</span>
+                {/* Minimalist Question Icon */}
+                <div className="flex justify-center mb-4">
+                  <div className="w-14 h-14 rounded-2xl bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center text-emerald-600">
+                    {React.createElement(QUIZ_STEPS[quizStep].icon, { className: 'w-7 h-7' })}
+                  </div>
                 </div>
 
                 {/* Question */}
@@ -864,19 +890,24 @@ Gostaria de entender melhor como vocês podem ajudar!`;
                 <div className="space-y-3">
                   {QUIZ_STEPS[quizStep].options.map((option) => {
                     const isSelected = selected === option.label;
+                    const OptionIcon = option.icon;
                     return (
                       <button
                         key={option.label}
                         onClick={() => handleAnswer(option.label)}
-                        className={`w-full text-left px-4 py-4 rounded-2xl border-2 text-sm font-semibold transition-all duration-200 flex items-center gap-3 ${
+                        className={`w-full text-left px-4 py-4 rounded-2xl border-2 text-sm font-semibold transition-all duration-200 flex items-center gap-3.5 ${
                           isSelected
                             ? 'bg-emerald-50 border-emerald-500 text-emerald-800 scale-[0.99]'
                             : 'bg-zinc-50 border-zinc-200 text-zinc-700 hover:border-emerald-400 hover:bg-emerald-50/50 hover:text-zinc-900'
                         }`}
                       >
-                        <span className="text-xl shrink-0">{option.emoji}</span>
-                        <span>{option.label}</span>
-                        {isSelected && <CheckCircle className="w-4 h-4 text-emerald-500 ml-auto shrink-0" />}
+                        <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                          isSelected ? 'bg-emerald-500 text-white' : 'bg-white border border-zinc-200 text-zinc-600'
+                        }`}>
+                          <OptionIcon className="w-4 h-4" />
+                        </div>
+                        <span className="flex-1">{option.label}</span>
+                        {isSelected && <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />}
                       </button>
                     );
                   })}
@@ -897,9 +928,11 @@ Gostaria de entender melhor como vocês podem ajudar!`;
             {isForm && (
               <div className="w-full max-w-md">
                 <div className="text-center mb-6">
-                  <span className="text-4xl mb-3 block">🎯</span>
+                  <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto mb-3">
+                    <UserCheck className="w-6 h-6" />
+                  </div>
                   <h2 className="text-xl font-black text-zinc-900 mb-2">Quase lá!</h2>
-                  <p className="text-sm text-zinc-500">Só preciso saber com quem estou falando para personalizar seu diagnóstico.</p>
+                  <p className="text-sm text-zinc-500">Informe seus dados para receber seu diagnóstico personalizado.</p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-4">
@@ -965,7 +998,7 @@ Gostaria de entender melhor como vocês podem ajudar!`;
                     disabled={submitting || !formData.consent}
                     className="w-full bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 disabled:cursor-not-allowed text-black font-black py-4 rounded-2xl text-sm transition-all shadow-lg shadow-emerald-500/20"
                   >
-                    {submitting ? '⏳ Salvando...' : '🎯 Ver meu diagnóstico →'}
+                    {submitting ? 'Salvando...' : 'Ver meu diagnóstico →'}
                   </button>
                 </form>
 
@@ -979,7 +1012,9 @@ Gostaria de entender melhor como vocês podem ajudar!`;
             {isResult && (
               <div className="w-full max-w-md">
                 <div className="text-center mb-8">
-                  <span className="text-5xl mb-4 block animate-bounce">🎉</span>
+                  <div className="w-14 h-14 rounded-2xl bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center text-emerald-600 mx-auto mb-4">
+                    <CheckCircle2 className="w-7 h-7" />
+                  </div>
                   <p className="text-xs font-black text-emerald-600 uppercase tracking-widest mb-2">Diagnóstico concluído</p>
                   <h2 className="text-2xl font-black text-zinc-900 mb-3">
                     Oi, {formData.name.split(' ')[0]}!<br />Veja o que encontramos.
@@ -991,36 +1026,68 @@ Gostaria de entender melhor como vocês podem ajudar!`;
 
                 {/* Results cards */}
                 <div className="space-y-3 mb-6">
-                  {result.solutions.map((sol, i) => (
-                    <div key={i} className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-start gap-3">
-                      <span className="text-2xl shrink-0">{sol.icon}</span>
-                      <div>
-                        <p className="text-sm font-black text-zinc-900 mb-0.5">{sol.title}</p>
-                        <p className="text-xs text-zinc-600 leading-relaxed">{sol.desc}</p>
+                  {result.solutions.map((sol, i) => {
+                    const SolutionIcon = sol.icon;
+                    return (
+                      <div key={i} className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-start gap-3.5">
+                        <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-600 shrink-0 mt-0.5">
+                          <SolutionIcon className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-black text-zinc-900 mb-0.5">{sol.title}</p>
+                          <p className="text-xs text-zinc-600 leading-relaxed">{sol.desc}</p>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 {/* Urgency alert */}
                 {result.isUrgent && (
                   <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 mb-6 flex items-start gap-3">
-                    <span className="text-xl shrink-0">⚡</span>
+                    <Clock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                     <div>
-                      <p className="text-sm font-black text-amber-800">Sua assembleia é em menos de 30 dias!</p>
-                      <p className="text-xs text-amber-700 mt-1">Vale entrar em contato logo para garantir disponibilidade da nossa equipe.</p>
+                      <p className="text-sm font-black text-amber-800">Sua assembleia é em menos de 30 dias</p>
+                      <p className="text-xs text-amber-700 mt-1">Vale entrar em contato logo para garantir disponibilidade da nossa equipe técnica.</p>
                     </div>
                   </div>
                 )}
 
                 {/* Summary */}
-                <div className="bg-zinc-50 border border-zinc-200 rounded-2xl p-4 mb-6 text-xs text-zinc-500 space-y-1">
-                  <p className="font-black text-zinc-700 mb-2">Resumo do seu diagnóstico:</p>
-                  {answers.profile && <p>👤 <strong>Perfil:</strong> {answers.profile}</p>}
-                  {answers.units && <p>🏢 <strong>Condomínio:</strong> {answers.units} — {formData.condo}</p>}
-                  {answers.deadline && <p>📅 <strong>Prazo:</strong> {answers.deadline}</p>}
-                  {answers.format && <p>📡 <strong>Formato:</strong> {answers.format}</p>}
-                  {answers.challenge && <p>🎯 <strong>Maior dor:</strong> {answers.challenge}</p>}
+                <div className="bg-zinc-50 border border-zinc-200 rounded-2xl p-4 mb-6 text-xs text-zinc-600 space-y-2">
+                  <p className="font-black text-zinc-800 mb-2 border-b border-zinc-200 pb-1.5 uppercase tracking-wider text-[10px]">
+                    Resumo do seu condomínio
+                  </p>
+                  {answers.profile && (
+                    <div className="flex items-center gap-2">
+                      <User className="w-3.5 h-3.5 text-zinc-400" />
+                      <span><strong>Perfil:</strong> {answers.profile}</span>
+                    </div>
+                  )}
+                  {answers.units && (
+                    <div className="flex items-center gap-2">
+                      <Building className="w-3.5 h-3.5 text-zinc-400" />
+                      <span><strong>Condomínio:</strong> {answers.units} — {formData.condo}</span>
+                    </div>
+                  )}
+                  {answers.deadline && (
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-3.5 h-3.5 text-zinc-400" />
+                      <span><strong>Prazo:</strong> {answers.deadline}</span>
+                    </div>
+                  )}
+                  {answers.format && (
+                    <div className="flex items-center gap-2">
+                      <Radio className="w-3.5 h-3.5 text-zinc-400" />
+                      <span><strong>Formato:</strong> {answers.format}</span>
+                    </div>
+                  )}
+                  {answers.challenge && (
+                    <div className="flex items-center gap-2">
+                      <AlertTriangle className="w-3.5 h-3.5 text-zinc-400" />
+                      <span><strong>Maior desafio:</strong> {answers.challenge}</span>
+                    </div>
+                  )}
                 </div>
 
                 {/* WhatsApp CTA */}
@@ -1032,7 +1099,7 @@ Gostaria de entender melhor como vocês podem ajudar!`;
                   Falar com a Vencer Hub agora
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </button>
-                <p className="text-xs text-zinc-400 text-center mb-4">Seu diagnóstico vai pré-preenchido na mensagem ✨</p>
+                <p className="text-xs text-zinc-400 text-center mb-4">Seu diagnóstico vai pré-preenchido na mensagem</p>
 
                 <button onClick={closeQuiz} className="w-full text-sm text-zinc-400 hover:text-zinc-600 transition-colors py-2">
                   Fechar e explorar a página
@@ -1064,9 +1131,9 @@ function StickyMobileCTA({ onOpen }: { onOpen: () => void }) {
     <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden p-3 bg-white/95 backdrop-blur-sm border-t border-zinc-200">
       <button
         onClick={() => { track('sticky_cta'); onOpen(); }}
-        className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-black py-3.5 rounded-2xl text-sm transition-all"
+        className="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-black py-3.5 rounded-2xl text-sm transition-all flex items-center justify-center gap-2"
       >
-        🩺 Diagnóstico gratuito →
+        <Radio className="w-4 h-4" /> Diagnóstico gratuito →
       </button>
     </div>
   );

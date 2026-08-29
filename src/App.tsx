@@ -11,7 +11,7 @@ import { FloatingAIChat } from './components/FloatingAIChat';
 import { LeadCaptureModal } from './components/LeadCaptureModal';
 import { LegalModal } from './components/LegalModal';
 import { SERVICES_DATA } from './constants/servicesData';
-import { Check, Menu, X, Instagram, Camera, ShieldCheck, MessageCircle } from 'lucide-react';
+import { Check, Menu, X, Instagram, Camera, ShieldCheck, MessageCircle, Building2 } from 'lucide-react';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
 import { SindicoPage } from './pages/sindico/SindicoPage';
@@ -75,6 +75,10 @@ const Navigation = ({ onOpenLead }: { onOpenLead?: () => void }) => {
               <Link to="/servico/live-stream" onClick={() => setIsMenuOpen(false)} className="px-6 py-3 text-[10px] font-bold uppercase text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors border-t border-zinc-800">
                 Transmissão ao Vivo
               </Link>
+              <Link to="/sindico" onClick={() => setIsMenuOpen(false)} className="px-6 py-3 text-[10px] font-black uppercase text-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 transition-colors border-t border-zinc-800 flex items-center justify-between">
+                <span>Assembleia Inteligente</span>
+                <span className="text-[8px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-black">NOVO</span>
+              </Link>
               <a href="https://vencerhub.fotto.com.br/" target="_blank" rel="noreferrer" onClick={() => setIsMenuOpen(false)} className="px-6 py-3 text-[10px] font-bold uppercase text-amber-500 hover:bg-amber-500/10 hover:text-amber-400 transition-colors border-t border-zinc-800 flex items-center gap-2">
                 <Camera className="w-3 h-3" /> Fotto (Galerias)
               </a>
@@ -98,13 +102,17 @@ const Navigation = ({ onOpenLead }: { onOpenLead?: () => void }) => {
 
       {/* Mobile Menu Overlay */}
       {isMenuOpen && (
-        <div className="fixed inset-0 top-[80px] bg-bg-dark z-[70] flex flex-col p-10 gap-8 border-t border-zinc-800 animate-in slide-in-from-top duration-300">
+        <div className="fixed inset-0 top-[80px] bg-bg-dark z-[70] flex flex-col p-10 gap-8 border-t border-zinc-800 animate-in slide-in-from-top duration-300 overflow-y-auto">
           <button onClick={() => scrollToSection('sobre')} className="text-2xl font-black text-white uppercase italic text-left">Sobre</button>
           <button onClick={() => scrollToSection('equipe')} className="text-2xl font-black text-white uppercase italic text-left">Equipe</button>
           <button onClick={() => scrollToSection('solucoes')} className="text-2xl font-black text-white uppercase italic text-left">Soluções</button>
           <button onClick={() => scrollToSection('servicos')} className="text-2xl font-black text-white uppercase italic text-left flex items-center gap-4">
             <Menu className="w-8 h-8 text-primary" /> Serviços
           </button>
+          <Link to="/sindico" onClick={() => setIsMenuOpen(false)} className="flex items-center justify-between text-xl font-black text-emerald-400 uppercase italic text-left">
+            <span>Assembleia Inteligente</span>
+            <span className="text-xs not-italic bg-emerald-500/20 px-2 py-0.5 rounded text-emerald-400">NOVO</span>
+          </Link>
           <button onClick={() => scrollToSection('beneficios')} className="text-2xl font-black text-white uppercase italic text-left">Diferenciais</button>
           <button onClick={() => scrollToSection('contato')} className="text-2xl font-black text-white uppercase italic text-left">Contato</button>
           <a href="https://vencerhub.fotto.com.br/" target="_blank" rel="noreferrer" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3 text-xl font-black text-amber-500 uppercase italic text-left">
@@ -151,6 +159,15 @@ function PublicLayout({
                  <button onClick={() => { window.location.href = '/#sobre'; }} className="text-left text-xs font-bold text-zinc-400 hover:text-white transition-colors">Sobre Nós</button>
                  <button onClick={() => { window.location.href = '/#equipe'; }} className="text-left text-xs font-bold text-zinc-400 hover:text-white transition-colors">Equipe</button>
                  <button onClick={() => { window.location.href = '/#servicos'; }} className="text-left text-xs font-bold text-zinc-400 hover:text-white transition-colors">O que entregamos</button>
+                 <Link 
+                    to="/sindico" 
+                    onClick={() => {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }} 
+                    className="text-xs font-bold text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1.5"
+                  >
+                   <Building2 className="w-3.5 h-3.5" /> Assembleia Inteligente
+                 </Link>
                  <button onClick={() => { window.location.href = '/#faq'; }} className="text-left text-xs font-bold text-zinc-400 hover:text-white transition-colors">Perguntas Frequentes</button>
                  <a href="https://vencerhub.fotto.com.br/" target="_blank" rel="noreferrer" className="text-xs font-bold text-amber-500 hover:text-amber-400 transition-colors flex items-center gap-1.5 mt-1">
                    <Camera className="w-3 h-3" /> Fotto (Galerias)
