@@ -398,14 +398,14 @@ Gostaria de entender melhor como vocês podem ajudar!`;
   return (
     <>
       {/* ── HEADER ──────────────────────────────────────────────────────────── */}
-      <header className="fixed top-0 left-0 right-0 z-40 bg-[#0a0a0f]/95 backdrop-blur-md border-b border-white/10">
+      <header className="fixed top-0 left-0 right-0 z-40 bg-[#061811]/90 backdrop-blur-xl border-b border-emerald-500/20 shadow-lg shadow-black/40">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             {CONFIG.VENCER_LOGO
               ? <img src={CONFIG.VENCER_LOGO} alt="Vencer Hub" className="h-8 w-auto" />
               : <span className="font-black text-white text-base tracking-tight">VENCER HUB</span>
             }
-            <span className="hidden sm:block text-[10px] text-zinc-400 border-l border-white/20 pl-3 leading-tight">
+            <span className="hidden sm:block text-[10px] text-zinc-400 border-l border-emerald-500/30 pl-3 leading-tight">
               no Ecossistema<br />Click Síndico
             </span>
           </div>
@@ -415,12 +415,12 @@ Gostaria de entender melhor como vocês podem ajudar!`;
           >
             Diagnóstico gratuito <ArrowRight className="w-3.5 h-3.5" />
           </button>
-          <button className="sm:hidden p-1.5 text-zinc-400 hover:text-white" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+          <button className="sm:hidden p-1.5 text-zinc-300 hover:text-white" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
         {mobileMenuOpen && (
-          <div className="sm:hidden px-4 pb-4 bg-[#0a0a0f] border-t border-white/10">
+          <div className="sm:hidden px-4 pb-4 bg-[#061811] border-t border-emerald-500/20 shadow-2xl">
             <button onClick={() => { setMobileMenuOpen(false); openQuiz(); }}
               className="w-full mt-3 bg-emerald-500 text-black font-black py-3.5 rounded-xl text-sm shadow-lg shadow-emerald-500/20">
               Diagnóstico gratuito →
@@ -430,7 +430,7 @@ Gostaria de entender melhor como vocês podem ajudar!`;
       </header>
 
       {/* ── HERO ────────────────────────────────────────────────────────────── */}
-      <section id="hero" className="min-h-screen bg-gradient-to-br from-emerald-950 via-zinc-950 to-[#0a0a0f] flex items-center pt-14 pb-12 px-4 relative overflow-hidden">
+      <section id="hero" className="min-h-screen bg-gradient-to-br from-emerald-950 via-zinc-950 to-[#0a0a0f] flex items-center pt-28 sm:pt-32 pb-16 px-4 relative overflow-hidden">
         {/* Background decorations */}
         <div className="absolute top-20 right-0 w-80 h-80 bg-emerald-500/8 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-10 w-60 h-60 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
