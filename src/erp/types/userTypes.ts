@@ -43,7 +43,7 @@ export const ROLE_PERMISSIONS: Record<ERPRole, Record<string, boolean>> = {
     'client-dashboard': true, score: true, ai: true, board: false, users: false,
   },
   producao: {
-    dashboard: true, crm: false, timeline: true, services: true,
+    dashboard: true, crm: false, timeline: true, services: false,
     checklist: true, incidents: true, financial: false,
     'client-dashboard': false, score: false, ai: false, board: false, users: false,
   },
