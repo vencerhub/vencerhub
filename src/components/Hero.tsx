@@ -14,8 +14,8 @@ export const Hero = ({ onOpenLead }: { onOpenLead?: () => void }) => {
         <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-[#050505] z-10" />
         <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/20 to-transparent mix-blend-overlay z-10" />
         <img 
-          src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" 
-          alt="Studio Background" 
+          src="/images/centro/_U1A1790.jpg" 
+          alt="Estúdio Vencer Hub" 
           className="w-full h-full object-cover filter contrast-125 saturate-50"
           referrerPolicy="no-referrer"
         />

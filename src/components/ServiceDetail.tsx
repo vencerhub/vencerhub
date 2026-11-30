@@ -171,8 +171,8 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
                <div className="mt-12 bg-black border border-zinc-900 rounded-lg overflow-hidden led-warm-glow group relative">
                   <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-80 z-10" />
                   <img 
-                    src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80" 
-                    alt="Portfolio Exemplo" 
+                    src="/images/centro/_U1A1741.jpg" 
+                    alt="Sala de controle Vencer Hub" 
                     className="w-full h-64 object-cover filter contrast-125 group-hover:scale-105 transition-all duration-700"
                     referrerPolicy="no-referrer"
                   />
@@ -211,6 +211,39 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
              <img src="/images/pesonalidades/IMG_2180.JPG" alt="Personalidade 1" className="w-full aspect-square object-cover object-center filter contrast-125 saturate-50 hover:saturate-100 hover:scale-105 transition-all duration-500" referrerPolicy="no-referrer" />
              <img src="/images/pesonalidades/IMG_9256.JPG" alt="Personalidade 2" className="w-full aspect-square object-cover object-center filter contrast-125 saturate-50 hover:saturate-100 hover:scale-105 transition-all duration-500" referrerPolicy="no-referrer" />
              <img src="/images/pesonalidades/_MG_1819.JPG" alt="Personalidade 3" className="w-full aspect-square object-cover object-center filter contrast-125 saturate-50 hover:saturate-100 hover:scale-105 transition-all duration-500" referrerPolicy="no-referrer" />
+          </div>
+        </section>
+      )}
+
+      {/* Studio Gallery */}
+      {service.id === 'podcast' && (
+        <section className="py-24 border-t border-zinc-800 bg-bg-dark relative z-10 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-6 md:px-10 mb-12 text-center md:text-left">
+            <p className="text-[10px] uppercase font-black tracking-[0.4em] text-amber-500 mb-4 led-warm-text">
+              Centro Histórico · Porto Alegre
+            </p>
+            <h3 className="text-3xl md:text-5xl font-black uppercase italic text-white tracking-tighter">
+              Conheça <span className="text-amber-500 not-italic">o estúdio</span>
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-1 w-full bg-zinc-950/80 border-y border-zinc-900">
+            {[
+              { src: '_U1A1748.jpg', alt: 'Gravação de podcast no estúdio' },
+              { src: '_U1A1763.jpg', alt: 'Convidadas durante gravação' },
+              { src: '_U1A1744.jpg', alt: 'Sala de controle com vista para o estúdio' },
+              { src: '_U1A1758.jpg', alt: 'Mesa de som do estúdio' },
+              { src: '_U1A1816.jpg', alt: 'Iluminação profissional do estúdio' },
+              { src: '_U1A1819.jpg', alt: 'Cenário do estúdio Vencer Hub' },
+            ].map((photo) => (
+              <img
+                key={photo.src}
+                src={`/images/centro/${photo.src}`}
+                alt={photo.alt}
+                loading="lazy"
+                className="w-full aspect-[3/4] object-cover object-center filter contrast-110 saturate-75 hover:saturate-100 hover:scale-105 transition-all duration-500"
+              />
+            ))}
           </div>
         </section>
       )}

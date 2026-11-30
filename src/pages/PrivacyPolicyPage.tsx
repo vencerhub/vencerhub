@@ -157,7 +157,7 @@ export function PrivacyPolicyPage() {
           <p>Para dúvidas, solicitações ou exercício de direitos referentes à privacidade e proteção de dados:</p>
           <div className="bg-black/40 border border-zinc-800 rounded-xl p-4 text-xs space-y-1">
             <p className="font-bold text-white">VENCER HUB CONEXOES & NEGOCIOS LTDA (CNPJ 47.915.570/0001-75)</p>
-            <p className="text-zinc-400">Endereço: Av. Érico Veríssimo, 1140 — Bairro Menino Deus — Porto Alegre/RS</p>
+            <p className="text-zinc-400">Endereço: R. dos Andradas, 1560, 7º Andar — Centro Histórico — Porto Alegre/RS — CEP 90020-010</p>
             <p className="text-zinc-400">E-mail: <a href="mailto:vencerhub@gmail.com" className="text-[#22c55e] font-bold">vencerhub@gmail.com</a></p>
             <p className="text-zinc-400">Telefone/WhatsApp: +55 51 99744-1369</p>
           </div>

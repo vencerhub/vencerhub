@@ -189,7 +189,7 @@ function PublicLayout({
             </div>
             <div className="space-y-4 text-xs font-bold text-zinc-400">
                <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary led-bold-text">Localização</h4>
-               <p className="uppercase tracking-tight leading-relaxed">Av. Érico Veríssimo, 1140 <br/> Porto Alegre - RS</p>
+               <p className="uppercase tracking-tight leading-relaxed">R. dos Andradas, 1560, 7º Andar <br/> Centro Histórico, Porto Alegre - RS</p>
             </div>
             <div className="space-y-4 text-xs font-bold text-zinc-400">
                <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary led-bold-text">Contato</h4>

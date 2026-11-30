@@ -18,7 +18,7 @@ export const SERVICES_DATA: Service[] = [
     shortDescription: "Estrutura premium com cortes estratégicos para máxima autoridade.",
     icon: Mic2,
     tag: "Scale",
-    image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/centro/_U1A1807.jpg",
     fullDescription: "Nosso estúdio de podcast foi projetado para oferecer a melhor experiência acústica e visual. Não entregamos apenas o áudio bruto; focamos na criação de cortes virais que alimentam suas redes sociais e aumentam sua autoridade digital.",
     benefits: [
       "Gravação Multicâmera Full HD",
@@ -29,7 +29,7 @@ export const SERVICES_DATA: Service[] = [
       {
         title: "Estúdio Vencer Hub (Fotos)",
         url: "https://vencerhub.pixieset.com/vencerhub/",
-        image: "/images/erico/Erico.jpg",
+        image: "/images/centro/_U1A1838.jpg",
         description: "Confira a estrutura física, iluminação e cenografia do nosso estúdio premium."
       },
       {
@@ -128,7 +128,7 @@ export const SERVICES_DATA: Service[] = [
     shortDescription: "Audiovisual criativo focado em retenção e conversão.",
     icon: Video,
     tag: "Impact",
-    image: "https://images.unsplash.com/photo-1492691523567-30730029d4ad?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/centro/_U1A1754.jpg",
     fullDescription: "Vídeos que vendem. Seja para lançamentos, anúncios ou conteúdo orgânico, nossa edição foca em retenção e psicologia de vendas. Utilizamos técnicas modernas de narrativa para manter seu público engajado do início ao fim.",
     benefits: [
       "Vídeos de Vendas (VSL)",
@@ -278,7 +278,7 @@ export const SERVICES_DATA: Service[] = [
     shortDescription: "Transmissão profissional externa para eventos e lives estratégicas.",
     icon: Radio,
     tag: "Live",
-    image: "https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?auto=format&fit=crop&w=1200&q=80",
+    image: "/images/centro/_U1A1841.jpg",
     fullDescription: "Leve a qualidade de estúdio para qualquer lugar. Realizamos a transmissão ao vivo do seu evento, palestra ou lançamento com multi-câmeras, corte em tempo real e estabilidade total de sinal para as principais plataformas.",
     benefits: [
       "Transmissão Multi-câmera 4K",

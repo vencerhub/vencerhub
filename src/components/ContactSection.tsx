@@ -25,7 +25,7 @@ export const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="text-xs font-black text-zinc-500 uppercase tracking-widest mb-2 group-hover:text-amber-500 transition-colors">Localização</h4>
-                  <p className="text-white font-bold uppercase tracking-tight text-sm text-shadow-sm">Av. Érico Veríssimo, 1140 <br/> Menino Deus, Porto Alegre - RS</p>
+                  <p className="text-white font-bold uppercase tracking-tight text-sm text-shadow-sm">R. dos Andradas, 1560, 7º Andar <br/> Centro Histórico, Porto Alegre - RS <br/> CEP 90020-010</p>
                 </div>
               </div>
 
@@ -56,7 +56,7 @@ export const ContactSection = () => {
              {/* Map Placeholder with Cinematic Overlay */}
              <div className="absolute inset-0 bg-amber-500/10 group-hover:bg-transparent transition-all duration-700 pointer-events-none z-10 mix-blend-overlay" />
              <iframe 
-               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.6421586716597!2d-51.2223!3d-30.0535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95197858c087b003%3A0xc34ba98440954b0!2sAv.%20%C3%89rico%20Ver%C3%ADssimo%2C%201140%20-%20Menino%20Deus%2C%20Porto%20Alegre%20-%20RS!5e0!3m2!1spt-BR!2sbr!4v1713800000000!5m2!1spt-BR!2sbr" 
+               src="https://maps.google.com/maps?q=R.%20dos%20Andradas%2C%201560%20-%20Centro%20Hist%C3%B3rico%2C%20Porto%20Alegre%20-%20RS%2C%2090020-010&z=17&output=embed" 
                className="w-full h-full grayscale invert opacity-70 contrast-125 group-hover:opacity-100 group-hover:grayscale-0 group-hover:invert-0 transition-all duration-1000"
                loading="lazy"
                title="Vencer Hub Location"

@@ -110,8 +110,9 @@ export const PainPoints = () => {
            {/* Cinematic Ambient Image */}
            <div className="absolute inset-0 bg-gradient-to-t from-bg-dark to-transparent z-10" />
            <img 
-             src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1500&q=80" 
-             alt="VencerHub Studio Ambient"
+             src="/images/centro/_U1A1670.jpg" 
+             alt="Gravação de podcast no estúdio Vencer Hub"
+             loading="lazy"
              className="w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-80 transition-all duration-1000"
              referrerPolicy="no-referrer"
            />

@@ -10,7 +10,7 @@ import { ChevronDown } from 'lucide-react';
 const faqs = [
   {
     question: "Onde a VENCER HUB está localizada?",
-    answer: "Estamos situados na Av. Érico Veríssimo, 1140, no bairro Menino Deus, em Porto Alegre - RS. Dispomos de estúdios modernos, infraestrutura acústica de alta performance, fácil acesso e suporte técnico completo para produções de nível corporativo e artístico."
+    answer: "Estamos situados na R. dos Andradas, 1560, 7º andar, no Centro Histórico de Porto Alegre - RS (CEP 90020-010). Dispomos de estúdios modernos, infraestrutura acústica de alta performance, fácil acesso e suporte técnico completo para produções de nível corporativo e artístico."
   },
   {
     question: "Quais tipos de empresas e profissionais vocês atendem?",

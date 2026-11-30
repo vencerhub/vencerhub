@@ -42,8 +42,8 @@ export const AboutUs = () => {
              <div className="aspect-square bg-bg-dark border border-zinc-800 p-2 transform -rotate-2 hover:rotate-0 transition-all duration-700 led-warm-glow shadow-xl">
                <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/10 to-transparent pointer-events-none z-20" />
                <img 
-                 src="/images/erico/Mesasom.jpg" 
-                 alt="Mesasom Estúdio Vencer Hub"
+                 src="/images/centro/_U1A1823.jpg" 
+                 alt="Estúdio Vencer Hub"
                  className="w-full h-full object-cover relative z-10 transition-all duration-700 filter contrast-125"
                  referrerPolicy="no-referrer"
                />
