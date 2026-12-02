@@ -21,7 +21,7 @@ export const CONFIG = {
   META_PIXEL_ID: '', // ⚠️ SUBSTITUIR: ex: 1234567890123456
 
   // ─── Logos ────────────────────────────────────────────────────────────────
-  VENCER_LOGO: '/images/logo/logo.png',
+  VENCER_LOGO: '/images/logo/horizontal.png',
   CLICK_SINDICO_LOGO: null, // ⚠️ SUBSTITUIR: ex: '/images/logo/click-sindico.png'
   CREDITO_REAL_LOGO: null,  // ⚠️ SUBSTITUIR: ex: '/images/logo/credito-real.png'
 

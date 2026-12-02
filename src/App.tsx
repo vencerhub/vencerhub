@@ -49,7 +49,7 @@ const Navigation = ({ onOpenLead }: { onOpenLead?: () => void }) => {
     <nav className="fixed top-0 w-full z-[80] bg-bg-dark/80 backdrop-blur-xl border-b border-border-dark h-[80px] flex items-center">
       <div className="max-w-7xl mx-auto px-6 md:px-10 w-full flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 cursor-pointer">
-          <img src="/images/logo/logo.png" alt="VencerHub" className="h-10 w-auto" />
+          <img src="/images/logo/horizontal.png" alt="VencerHub" className="h-10 w-auto" />
         </Link>
 
         {/* Desktop Nav */}
@@ -140,7 +140,7 @@ function PublicLayout({
         <div className="max-w-7xl mx-auto px-10 flex flex-col md:flex-row justify-between items-start gap-12 relative z-10">
           <div className="space-y-6">
             <Link to="/" className="flex items-center">
-              <img src="/images/logo/logo.png" alt="VencerHub" className="h-9 w-auto" />
+              <img src="/images/logo/horizontal.png" alt="VencerHub" className="h-9 w-auto" />
             </Link>
             <p className="text-zinc-500 text-xs max-w-xs font-bold uppercase tracking-wider leading-relaxed text-shadow-sm">Eventos e transmissões em Porto Alegre. Site, design e cobertura de eventos; podcasts, transmissões ao vivo e audiovisual com estúdio próprio.</p>
           </div>

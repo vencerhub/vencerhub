@@ -42,7 +42,7 @@ function ERPLogin() {
       {/* Top Header */}
       <header className="max-w-6xl mx-auto w-full flex items-center justify-between py-6 px-6 border-b border-white/5 relative z-10">
         <div className="flex items-center gap-2">
-          <img src="/images/logo/logo.png" alt="Vencer HUB" className="h-10 w-auto" />
+          <img src="/images/logo/horizontal.png" alt="Vencer HUB" className="h-10 w-auto" />
         </div>
         <Link
           to="/"
@@ -158,7 +158,7 @@ function ERPLogin() {
       <footer className="border-t border-white/5 bg-[#050505]">
         <div className="max-w-6xl mx-auto w-full px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-zinc-500">
           <div className="flex items-center gap-4">
-            <img src="/images/logo/logo.png" alt="Vencer HUB" className="h-6 w-auto opacity-50 grayscale" />
+            <img src="/images/logo/horizontal.png" alt="Vencer HUB" className="h-6 w-auto opacity-50 grayscale" />
             <p className="font-medium">Empresa: Vencer HUB</p>
           </div>
           
