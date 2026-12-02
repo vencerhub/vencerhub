@@ -16,6 +16,19 @@ import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
 import { SindicoPage } from './pages/sindico/SindicoPage';
 
+const SITE_URL = 'https://vencerhub.com';
+
+/** Mantém a URL canônica (e o og:url) apontando para a página atual no domínio principal. */
+const CanonicalUrl = () => {
+  const { pathname } = useLocation();
+  React.useEffect(() => {
+    const url = SITE_URL + (pathname === '/' ? '/' : pathname.replace(/\/+$/, ''));
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+  }, [pathname]);
+  return null;
+};
+
 const Navigation = ({ onOpenLead }: { onOpenLead?: () => void }) => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const location = useLocation();
@@ -129,7 +142,7 @@ function PublicLayout({
             <Link to="/" className="flex items-center">
               <img src="/images/logo/logo.png" alt="VencerHub" className="h-9 w-auto" />
             </Link>
-            <p className="text-zinc-500 text-xs max-w-xs font-bold uppercase tracking-wider leading-relaxed text-shadow-sm">Ecossistema audiovisual de alto impacto. Estratégia, autoridade e posicionamento para quem busca escala real.</p>
+            <p className="text-zinc-500 text-xs max-w-xs font-bold uppercase tracking-wider leading-relaxed text-shadow-sm">Eventos e transmissões em Porto Alegre. Site, design e cobertura de eventos; podcasts, transmissões ao vivo e audiovisual com estúdio próprio.</p>
           </div>
           <div className="flex flex-col sm:flex-row flex-wrap gap-12 md:gap-16">
             <div className="space-y-4">
@@ -208,6 +221,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <CanonicalUrl />
       <LeadCaptureModal isOpen={isLeadModalOpen} onClose={() => setIsLeadModalOpen(false)} />
       <LegalModal
         isOpen={legalModalType !== null}

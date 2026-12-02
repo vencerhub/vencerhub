@@ -71,7 +71,7 @@ export const LeadCaptureModal = ({ isOpen, onClose }: { isOpen: boolean, onClose
                  Quero <span className="gradient-text-premium not-italic">Vencer</span>
                </h3>
                <p className="text-amber-500 text-xs font-bold uppercase tracking-widest">
-                 Dê o primeiro passo rumo à estátosqueira digital.
+                 Conte o que você precisa para o seu evento ou transmissão.
                </p>
             </div>
 

@@ -268,7 +268,7 @@ function ChaosIllustration() {
             { icon: VolumeX, text: '"Alguém me ouvindo?"', color: 'bg-red-50 border-red-200 text-red-700' },
             { icon: MonitorOff, text: '"Câmera parou de funcionar"', color: 'bg-orange-50 border-orange-200 text-orange-700' },
             { icon: AlertTriangle, text: 'Síndico fazendo tudo sozinho', color: 'bg-red-50 border-red-200 text-red-700' },
-            { icon: UserMinus, text: '60% dos moradores ausentes', color: 'bg-zinc-100 border-zinc-200 text-zinc-600' },
+            { icon: UserMinus, text: 'Moradores ausentes', color: 'bg-zinc-100 border-zinc-200 text-zinc-600' },
           ].map((item, i) => (
             <div key={i} className={`flex items-center gap-2 text-xs font-semibold border rounded-xl px-3 py-2 ${item.color}`}>
               <item.icon className="w-3.5 h-3.5 shrink-0" />
@@ -531,7 +531,7 @@ Gostaria de entender melhor como vocês podem ajudar!`;
               />
               <PainCard
                 icon={UserMinus}
-                text="60% dos condôminos não apareceram."
+                text="Boa parte dos condôminos não apareceu."
                 sub="A assembleia aconteceu, mas falta de quórum é sempre um risco real."
               />
               <PainCard
@@ -829,11 +829,11 @@ Gostaria de entender melhor como vocês podem ajudar!`;
             </button>
           </div>
           <div className="space-y-3 text-xs text-zinc-600 leading-relaxed">
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 text-amber-700 text-[10px]">⚠️ Documento provisório — revisar com profissional habilitado antes da publicação.</div>
             <p><strong>Dados coletados:</strong> nome, WhatsApp, nome do condomínio e respostas ao questionário de diagnóstico.</p>
             <p><strong>Finalidade:</strong> exclusivamente para atendimento do diagnóstico solicitado e contato sobre serviços da Vencer Hub.</p>
             <p><strong>Compartilhamento:</strong> não vendemos dados. Usamos apenas canais de comunicação para o atendimento.</p>
-            <p><strong>Seus direitos:</strong> acesso, correção ou exclusão dos dados pelo canal: <span className="text-emerald-600">[inserir e-mail]</span></p>
+            <p><strong>Seus direitos:</strong> acesso, correção ou exclusão dos dados pelo e-mail <a href="mailto:vencerhub@gmail.com" className="text-emerald-600 underline">vencerhub@gmail.com</a>.</p>
+            <p>Leia a <a href="/politica-de-privacidade" target="_blank" rel="noopener noreferrer" className="text-emerald-600 underline">Política de Privacidade completa</a>.</p>
           </div>
         </div>
       </div>
