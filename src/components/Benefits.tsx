@@ -42,15 +42,6 @@ export const Benefits = () => {
               Cuidado em <br/><span className="text-zinc-600 not-italic">cada detalhe.</span>
             </h2>
           </div>
-          <div className="flex items-center gap-6 p-6 bg-bg-dark border border-zinc-800 shadow-2xl skew-x-[-10deg] led-warm-glow">
-             <div className="text-center border-r border-zinc-800 pr-8 skew-x-[10deg]">
-                <div className="text-4xl font-black text-amber-500 tracking-tighter led-warm-text">+300%</div>
-                <div className="text-[9px] uppercase font-black tracking-widest text-zinc-500 mt-1">Autoridade Percebida</div>
-             </div>
-             <div className="text-[10px] font-bold text-zinc-400 leading-tight max-w-[140px] uppercase tracking-wider skew-x-[10deg]">
-                Estratégias audiovisuais validadas para escala agressiva.
-             </div>
-          </div>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">

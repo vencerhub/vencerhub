@@ -6,7 +6,7 @@ import ReactMarkdown from 'react-markdown';
 export const FloatingAIChat = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<{ role: 'user' | 'assistant', content: string }[]>([
-    { role: 'assistant', content: 'Olá! Sou o Vencedor, a inteligência artificial da VencerHub. Como posso te ajudar a escalar seu negócio hoje?' }
+    { role: 'assistant', content: 'Olá! Sou o Vencedor, a inteligência artificial da VencerHub. Como posso ajudar no seu evento ou transmissão?' }
   ]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);

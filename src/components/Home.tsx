@@ -21,12 +21,13 @@ export const Home = ({ onOpenLead }: { onOpenLead?: () => void }) => {
       
       <Hero onOpenLead={onOpenLead} />
       
-      {/* O Ecossistema / Ecossistema de Negócios */}
+      {/* Sobre: Eventos & Transmissões */}
       <AboutUs />
 
-      {/* Soluções para Escala Digital */}
+      {/* Serviços: Eventos e Transmissões */}
       <ServicesList />
 
+      {/* Banner do estúdio */}
       <PainPoints />
 
       {/* DNA VencerHub */}

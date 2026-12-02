@@ -2,12 +2,14 @@ import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ChevronLeft, CheckCircle2, MessageSquare, ArrowRight, Camera, Radio } from 'lucide-react';
-import { SERVICES_DATA } from '../constants/servicesData';
+import { SERVICES_DATA, SERVICE_ID_ALIASES } from '../constants/servicesData';
 import { AssembleiaSection } from './AssembleiaSection';
 
 export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
-  const { serviceId } = useParams();
-  const service = SERVICES_DATA.find(s => s.id === serviceId);
+  const { serviceId: rawServiceId } = useParams();
+  const serviceId = rawServiceId ? (SERVICE_ID_ALIASES[rawServiceId] ?? rawServiceId) : rawServiceId;
+  const service = SERVICES_DATA.find(s => s.id === serviceId && !s.path);
+  const isPodcast = service?.id === 'podcast' || service?.id === 'podcast-externo';
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -40,14 +42,14 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
              animate={{ opacity: 1, y: 0 }}
              className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 text-amber-500 text-[10px] font-black uppercase tracking-[0.3em] mb-8 led-warm-glow"
            >
-             [{service.tag}] Vencer Hub Expert
+             {service.tag} · Vencer Hub
            </motion.div>
            <motion.h1 
              initial={{ opacity: 0, y: 30 }}
              animate={{ opacity: 1, y: 0 }}
              transition={{ delay: 0.1 }}
              className={`font-black uppercase italic tracking-tighter leading-tight mb-6 ${
-               service.id === 'live-stream' || service.title.length > 14
+               service.title.length > 14
                  ? 'text-4xl sm:text-6xl md:text-7xl lg:text-8xl'
                  : 'text-5xl sm:text-7xl md:text-8xl lg:text-9xl'
              }`}
@@ -85,7 +87,7 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
                 <div className="w-full h-1 bg-amber-500 led-warm-glow opacity-50 rounded-full my-6" />
                 <h3 className="text-xl font-black uppercase tracking-widest text-zinc-500">A Nossa Solução:</h3>
                 <p className="text-zinc-300 font-bold leading-relaxed uppercase tracking-wide">
-                  Desenhamos cada projeto do zero, oferecendo um atendimento 100% personalizado. Nossa equipe mergulha profundamente nas dores e objetivos do seu negócio, garantindo que o audiovisual entregue seja uma ferramenta real de tração e vendas.
+                  Cada projeto é planejado de acordo com o seu evento ou a sua marca. Conversamos sobre o objetivo, o formato e o prazo antes de começar.
                 </p>
                 <h3 className="text-xl font-black uppercase tracking-widest text-zinc-500 mt-12">O que você recebe:</h3>
                 <div className="grid gap-4">
@@ -105,8 +107,8 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
                  </div>
               </div>
 
-              {/* Fotto CTA - only for fotografia service */}
-              {service.id === 'fotografia' && (
+              {/* Fotto CTA - coberturas fotográficas */}
+              {service.id === 'cobertura-evento' && (
                 <a
                   href="https://vencerhub.fotto.com.br/"
                   target="_blank"
@@ -146,9 +148,9 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
                 <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                    <service.icon className="w-40 h-40 text-amber-500" />
                 </div>
-                <h3 className="text-2xl font-black uppercase italic mb-8 relative z-10 text-glow">Transforme seu <br/> <span className="gradient-text-premium not-italic">negócio</span></h3>
+                <h3 className="text-2xl font-black uppercase italic mb-8 relative z-10 text-glow">Vamos falar sobre <br/> <span className="gradient-text-premium not-italic">o seu projeto?</span></h3>
                 <p className="text-zinc-400 font-medium uppercase tracking-tight mb-10 relative z-10 leading-relaxed">
-                  Não perca tempo com abordagens genéricas. Fale com um de nossos especialistas para ter um projeto adaptado à sua realidade, construindo seu ecossistema de vendas.
+                  Conte o que você precisa e montamos uma proposta para o seu evento ou a sua transmissão.
                 </p>
                 <div className="space-y-4 relative z-10">
                   <button 
@@ -177,8 +179,8 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute bottom-6 left-6 z-20">
-                     <p className="text-[10px] font-black uppercase tracking-widest text-amber-500 mb-2">Portfolio / Case de Sucesso</p>
-                     <h4 className="text-xl font-bold uppercase text-white">Produção Executiva</h4>
+                     <p className="text-[10px] font-black uppercase tracking-widest text-amber-500 mb-2">Centro Histórico · Porto Alegre</p>
+                     <h4 className="text-xl font-bold uppercase text-white">Estúdio Vencer Hub</h4>
                   </div>
                </div>
              )}
@@ -193,7 +195,7 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
         </div>
 
       {/* Personalities Section - Full Width (Above Modalidades) */}
-      {service.id === 'podcast' && (
+      {isPodcast && (
         <section className="py-24 border-t border-zinc-800 bg-black/40 relative z-10 overflow-hidden">
           <div className="max-w-7xl mx-auto px-6 md:px-10 mb-12 text-center md:text-left">
             <p className="text-[10px] uppercase font-black tracking-[0.4em] text-amber-500 mb-4 led-warm-text">
@@ -216,7 +218,7 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
       )}
 
       {/* Studio Gallery */}
-      {service.id === 'podcast' && (
+      {isPodcast && (
         <section className="py-24 border-t border-zinc-800 bg-bg-dark relative z-10 overflow-hidden">
           <div className="max-w-7xl mx-auto px-6 md:px-10 mb-12 text-center md:text-left">
             <p className="text-[10px] uppercase font-black tracking-[0.4em] text-amber-500 mb-4 led-warm-text">
@@ -249,15 +251,15 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
       )}
 
       {/* Modalidades Section (Below Personalidades) */}
-      {service.id === 'podcast' && (
+      {isPodcast && (
         <section className="py-24 bg-bg-dark border-t border-zinc-800 relative z-10">
           <div className="max-w-7xl mx-auto px-6 md:px-10">
              <div className="text-center max-w-3xl mx-auto mb-16">
                 <h3 className="text-3xl md:text-5xl font-black uppercase italic text-white tracking-tighter mb-6">
-                   Duas Modalidades Prontas Para <span className="text-amber-500 not-italic">Escalar seu Nome</span>
+                   Duas Formas de <span className="text-amber-500 not-italic">Fazer Podcast</span>
                 </h3>
                 <p className="text-zinc-400 font-medium uppercase tracking-widest text-sm leading-relaxed">
-                   Escolha entre lançar seu próprio programa ou ser o grande convidado do PodeVencer.
+                   Participe como convidado do PodeVencer ou produza o podcast da sua marca com a gente.
                 </p>
              </div>
              
@@ -268,7 +270,7 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
                       PodeVencer <br/> <span className="text-sm font-bold tracking-widest text-zinc-400 not-italic">O Podcast para Vencedores</span>
                    </h4>
                    <p className="text-zinc-300 font-medium leading-relaxed mb-8">
-                      Participe do nosso podcast oficial da casa! Venha sentar na mesa do PodeVencer, compartilhar sua história, gerar autoridade instantânea e distribuir cortes de alto impacto pelas redes sociais.
+                      Participe do podcast oficial da casa! Venha sentar na mesa do PodeVencer e compartilhar a sua história, com cortes do episódio para as redes sociais.
                    </p>
                    <a href="https://www.youtube.com/@PodeVencer/streams" target="_blank" rel="noreferrer" className="flex items-center justify-center gap-4 py-4 w-full bg-red-600 hover:bg-red-700 text-white font-black uppercase tracking-widest transition-colors mb-6 shadow-[0_0_20px_rgba(220,38,38,0.4)]">
                       Assista no YouTube 
@@ -281,7 +283,7 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
                        Seu Próprio <br/> <span className="text-sm font-bold tracking-widest text-zinc-400 not-italic">Programa / Podcast</span>
                     </h4>
                     <p className="text-zinc-300 font-medium leading-relaxed mb-6">
-                       Tenha o seu próprio programa profissional gravado na estrutura premium da VencerHub. Oferecemos estúdio acústico exclusivo, cenografia customizada, câmeras de alta performance e operação técnica especializada com edição focada em distribuição e cortes virais.
+                       Tenha o podcast da sua marca gravado na estrutura da Vencer Hub, com estúdio com tratamento acústico, cenografia personalizada, operação técnica e edição com cortes para redes sociais.
                     </p>
                     <ul className="mb-10 space-y-4">
                       <li className="flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-zinc-400"><CheckCircle2 className="w-4 h-4 text-amber-500" /> Cenografia Flexível & Personalizada</li>
@@ -313,7 +315,7 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
                 Trabalhos <br /> <span className="gradient-text-premium not-italic">Recentes.</span>
               </h2>
               <p className="text-zinc-400 text-sm font-bold uppercase tracking-wider leading-relaxed mt-6">
-                {service.id === 'podcast'
+                {isPodcast
                   ? 'Clique em qualquer projeto abaixo para navegar pelos programas exclusivos de entrega aos nossos parceiros.'
                   : 'Clique em qualquer projeto abaixo para navegar pelas galerias exclusivas de entrega aos nossos parceiros.'}
               </p>
@@ -345,7 +347,7 @@ export const ServiceDetail = ({ onOpenLead }: { onOpenLead?: () => void }) => {
                   
                   <div className="absolute bottom-0 left-0 w-full p-8 z-20">
                     <span className="inline-block px-3 py-1 bg-primary/10 border border-primary/20 text-primary text-[8px] font-black uppercase tracking-widest rounded-full mb-3">
-                      {service.id === 'podcast' ? 'Acessar Programa' : 'Acessar Galeria'}
+                      {isPodcast ? 'Acessar Programa' : service.id === 'audiovisual' ? 'Assistir Vídeo' : 'Acessar Galeria'}
                     </span>
                     <h4 className="text-xl font-black uppercase text-white tracking-tight leading-tight mb-2 group-hover:text-primary transition-colors">
                       {item.title}

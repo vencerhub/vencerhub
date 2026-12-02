@@ -14,23 +14,23 @@ const faqs = [
   },
   {
     question: "Quais tipos de empresas e profissionais vocês atendem?",
-    answer: "Atendemos empreendedores, empresários, executivos, escritórios de advocacia, clínicas de saúde, startups, infoprodutores e indústrias que buscam transformar sua presença digital em autoridade de mercado e geração contínua de negócios."
+    answer: "Atendemos empreendedores, empresários, executivos, escritórios de advocacia, clínicas de saúde, startups, infoprodutores e indústrias que precisam de eventos, transmissões e produção audiovisual."
   },
   {
     question: "Como funciona a produção de Podcasts e Conteúdo Audiovisual?",
-    answer: "Oferecemos uma experiência completa end-to-end: desde a preparação do estúdio com câmeras cinema 4K e áudio profissional até a direção de cena, pós-produção, cortes verticais inteligentes e entrega dos episódios prontos para publicação."
+    answer: "Cuidamos da produção do início ao fim: preparação do estúdio, captação de áudio e vídeo, operação técnica, edição do episódio e cortes para redes sociais. Temos o PodeVencer, nossa produção própria, e também produzimos podcasts para outras marcas."
   },
   {
     question: "Vocês produzem vídeos institucionais e materiais publicitários para marcas?",
-    answer: "Sim. Desenvolvemos campanhas completas, vídeos institucionais, apresentações comerciais de alto impacto, coberturas de grandes eventos e vídeos promocionais focados em posicionamento de marca e alta conversão."
+    answer: "Sim. Produzimos vídeos institucionais, coberturas de eventos em foto, vídeo e drone e conteúdos para redes sociais, do roteiro à edição final."
   },
   {
     question: "Como funciona para contratar e agendar uma gravação?",
     answer: "O processo é simples e rápido: clique no botão de contato para falar com nosso time estratégico. Entenderemos seu objetivo de negócio, definiremos a melhor estrutura de pacote e agendaremos as diárias conforme a sua disponibilidade."
   },
   {
-    question: "Posso utilizar a estrutura da VENCER HUB para eventos privativos ou cursos online?",
-    answer: "Com certeza. Nosso espaço conta com infraestrutura completa para Live Streaming em tempo real, gravação de módulos de cursos online, workshops corporativos e treinamentos com total estabilidade de sinal e qualidade técnica."
+    question: "Posso utilizar a estrutura da VENCER HUB para eventos privativos e transmissões?",
+    answer: "Sim. Nosso estúdio recebe gravações, podcasts, workshops e treinamentos, e fazemos transmissões ao vivo tanto do estúdio quanto do local do seu evento."
   }
 ];
 

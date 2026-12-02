@@ -29,7 +29,7 @@ export const Hero = ({ onOpenLead }: { onOpenLead?: () => void }) => {
           className="inline-flex items-center gap-2 px-4 py-2 border border-white/10 glass-card text-white text-[10px] font-black uppercase tracking-[0.3em] rounded-full mb-8 shadow-2xl"
         >
           <Sparkles className="w-3 h-3 text-amber-500" />
-          Vencer HUB — O Padrão de quem Foca em Resultado
+          Vencer HUB — Eventos & Transmissões
         </motion.div>
         
         <motion.h1 
@@ -38,8 +38,8 @@ export const Hero = ({ onOpenLead }: { onOpenLead?: () => void }) => {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="text-5xl md:text-7xl lg:text-[6rem] font-black text-white leading-[0.85] tracking-tighter mb-8 uppercase italic"
         >
-          MAIS QUE UMA PRODUTORA <br/>
-          <span className="gradient-text-premium not-italic text-4xl md:text-6xl lg:text-[5rem]">UM ECOSSISTEMA.</span>
+          ESPECIALISTAS EM <br/>
+          <span className="gradient-text-premium not-italic text-4xl md:text-6xl lg:text-[5rem]">EVENTOS & TRANSMISSÕES.</span>
         </motion.h1>
 
         <motion.p 
@@ -48,7 +48,7 @@ export const Hero = ({ onOpenLead }: { onOpenLead?: () => void }) => {
           transition={{ delay: 0.4 }}
           className="text-lg md:text-xl text-zinc-300 leading-relaxed mb-12 max-w-2xl font-medium uppercase tracking-wide"
         >
-          Atendimento 100% personalizado para quem precisa de estratégia, posicionamento e escala no digital. Não vendemos apenas vídeos, construímos negócios.
+          Do site e da divulgação à cobertura em foto, vídeo e drone. Transmissões ao vivo, podcasts e produção audiovisual com estúdio próprio em Porto Alegre.
         </motion.p>
 
         <motion.div 

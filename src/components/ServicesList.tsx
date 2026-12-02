@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight } from 'lucide-react';
-import { SERVICES_DATA } from '../constants/servicesData';
+import { SERVICES_DATA, SERVICE_CATEGORIES, getServicePath } from '../constants/servicesData';
 
 export const ServicesList = () => {
   return (
@@ -10,16 +10,25 @@ export const ServicesList = () => {
       <div className="absolute inset-0 bg-bg-dark/50 z-0" />
       <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-10">
         <div className="mb-16 md:mb-20">
-          <p className="text-[10px] uppercase font-black tracking-[0.4em] text-primary mb-4">O que entregamos (HUB)</p>
+          <p className="text-[10px] uppercase font-black tracking-[0.4em] text-primary mb-4">O que fazemos</p>
           <h2 className="text-4xl md:text-6xl font-black text-white uppercase italic tracking-tighter leading-[0.85]">
-            Soluções para <br/> <span className="text-amber-500 led-warm-text not-italic">Escala Digital</span>
+            Nossos <br/> <span className="text-amber-500 led-warm-text not-italic">Serviços</span>
           </h2>
         </div>
 
+        {SERVICE_CATEGORIES.map((category) => (
+        <div key={category.id} id={`servicos-${category.id}`} className="mb-20 last:mb-0">
+          <div className="mb-8">
+            <h3 className="text-2xl md:text-4xl font-black text-white uppercase italic tracking-tighter">
+              {category.label}
+            </h3>
+            <p className="text-xs text-zinc-400 font-bold uppercase tracking-wider mt-2">{category.description}</p>
+          </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 bg-transparent">
-          {SERVICES_DATA.map((s, i) => (
+          {SERVICES_DATA.filter((s) => s.category === category.id).map((s, i) => (
             <motion.div
-              key={i}
+              key={s.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -27,7 +36,7 @@ export const ServicesList = () => {
               className="h-full"
             >
               <Link
-                to={`/servico/${s.id}`}
+                to={getServicePath(s)}
                 className="bg-bg-dark p-7 md:p-8 group hover:bg-amber-500/[0.07] border border-zinc-800 hover:border-amber-500/50 transition-all duration-300 relative overflow-hidden flex flex-col justify-between h-full rounded-xl cursor-pointer shadow-lg hover:shadow-2xl hover:shadow-amber-500/10 block"
               >
                 <div className="absolute top-4 right-4 text-[8px] font-black uppercase tracking-widest text-zinc-600 group-hover:text-amber-500 transition-colors bg-zinc-900/80 px-2 py-1 rounded">
@@ -62,6 +71,8 @@ export const ServicesList = () => {
             </motion.div>
           ))}
         </div>
+        </div>
+        ))}
       </div>
     </section>
   );

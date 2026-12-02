@@ -44,8 +44,11 @@ export interface ServicePortfolioItem {
   description: string;
 }
 
+export type ServiceCategory = 'eventos' | 'transmissoes';
+
 export interface Service {
   id: string;
+  category: ServiceCategory;
   title: string;
   shortDescription: string;
   icon: React.ComponentType<any>;
@@ -54,4 +57,6 @@ export interface Service {
   fullDescription: string;
   benefits: string[];
   portfolio?: ServicePortfolioItem[];
+  /** Quando o serviço tem página própria (ex.: /sindico), o card leva direto para ela. */
+  path?: string;
 }

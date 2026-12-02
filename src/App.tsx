@@ -10,7 +10,7 @@ import { ServiceDetail } from './components/ServiceDetail';
 import { FloatingAIChat } from './components/FloatingAIChat';
 import { LeadCaptureModal } from './components/LeadCaptureModal';
 import { LegalModal } from './components/LegalModal';
-import { SERVICES_DATA } from './constants/servicesData';
+import { SERVICES_DATA, SERVICE_CATEGORIES, getServicePath } from './constants/servicesData';
 import { Check, Menu, X, Instagram, Camera, ShieldCheck, MessageCircle, Building2 } from 'lucide-react';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
@@ -47,38 +47,22 @@ const Navigation = ({ onOpenLead }: { onOpenLead?: () => void }) => {
             <button className="text-[11px] font-bold text-secondary-text uppercase tracking-widest hover:text-primary transition-colors flex items-center gap-2">
               <Menu className="w-4 h-4" /> Serviços
             </button>
-            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-64 bg-bg-dark border border-zinc-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 led-warm-glow rounded-md overflow-hidden flex flex-col">
+            <div className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-64 max-h-[75vh] overflow-y-auto bg-bg-dark border border-zinc-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 led-warm-glow rounded-md flex flex-col">
               <Link to="/#servicos" onClick={() => scrollToSection('servicos')} className="px-6 py-4 text-xs font-black uppercase text-primary hover:bg-primary/10 border-b border-zinc-800 transition-colors">
                 Geral (Todos)
               </Link>
-              <Link to="/servico/podcast" onClick={() => setIsMenuOpen(false)} className="px-6 py-3 text-[10px] font-bold uppercase text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">
-                Estúdio de Podcast
-              </Link>
-              <Link to="/servico/cursos" onClick={() => setIsMenuOpen(false)} className="px-6 py-3 text-[10px] font-bold uppercase text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">
-                Cursos Online
-              </Link>
-              <Link to="/servico/video" onClick={() => setIsMenuOpen(false)} className="px-6 py-3 text-[10px] font-bold uppercase text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">
-                Vídeos & Edição
-              </Link>
-              <Link to="/servico/fotografia" onClick={() => setIsMenuOpen(false)} className="px-6 py-3 text-[10px] font-bold uppercase text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">
-                Fotografia
-              </Link>
-              <Link to="/servico/web-design" onClick={() => setIsMenuOpen(false)} className="px-6 py-3 text-[10px] font-bold uppercase text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">
-                Sites
-              </Link>
-              <Link to="/servico/identity" onClick={() => setIsMenuOpen(false)} className="px-6 py-3 text-[10px] font-bold uppercase text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">
-                Design
-              </Link>
-              <Link to="/servico/drone" onClick={() => setIsMenuOpen(false)} className="px-6 py-3 text-[10px] font-bold uppercase text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">
-                Drone
-              </Link>
-              <Link to="/servico/live-stream" onClick={() => setIsMenuOpen(false)} className="px-6 py-3 text-[10px] font-bold uppercase text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors border-t border-zinc-800">
-                Transmissão ao Vivo
-              </Link>
-              <Link to="/sindico" onClick={() => setIsMenuOpen(false)} className="px-6 py-3 text-[10px] font-black uppercase text-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 transition-colors border-t border-zinc-800 flex items-center justify-between">
-                <span>Assembleia Inteligente</span>
-                <span className="text-[8px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded font-black">NOVO</span>
-              </Link>
+              {SERVICE_CATEGORIES.map((category) => (
+                <React.Fragment key={category.id}>
+                  <span className="px-6 pt-4 pb-2 text-[9px] font-black uppercase tracking-[0.3em] text-zinc-500 border-t border-zinc-800">
+                    {category.label}
+                  </span>
+                  {SERVICES_DATA.filter((s) => s.category === category.id).map((s) => (
+                    <Link key={s.id} to={getServicePath(s)} onClick={() => setIsMenuOpen(false)} className="px-6 py-2 text-[10px] font-bold uppercase text-zinc-300 hover:bg-zinc-800 hover:text-white transition-colors">
+                      {s.title}
+                    </Link>
+                  ))}
+                </React.Fragment>
+              ))}
               <a href="https://vencerhub.fotto.com.br/" target="_blank" rel="noreferrer" onClick={() => setIsMenuOpen(false)} className="px-6 py-3 text-[10px] font-bold uppercase text-amber-500 hover:bg-amber-500/10 hover:text-amber-400 transition-colors border-t border-zinc-800 flex items-center gap-2">
                 <Camera className="w-3 h-3" /> Fotto (Galerias)
               </a>
@@ -105,14 +89,9 @@ const Navigation = ({ onOpenLead }: { onOpenLead?: () => void }) => {
         <div className="fixed inset-0 top-[80px] bg-bg-dark z-[70] flex flex-col p-10 gap-8 border-t border-zinc-800 animate-in slide-in-from-top duration-300 overflow-y-auto">
           <button onClick={() => scrollToSection('sobre')} className="text-2xl font-black text-white uppercase italic text-left">Sobre</button>
           <button onClick={() => scrollToSection('equipe')} className="text-2xl font-black text-white uppercase italic text-left">Equipe</button>
-          <button onClick={() => scrollToSection('solucoes')} className="text-2xl font-black text-white uppercase italic text-left">Soluções</button>
           <button onClick={() => scrollToSection('servicos')} className="text-2xl font-black text-white uppercase italic text-left flex items-center gap-4">
             <Menu className="w-8 h-8 text-primary" /> Serviços
           </button>
-          <Link to="/sindico" onClick={() => setIsMenuOpen(false)} className="flex items-center justify-between text-xl font-black text-emerald-400 uppercase italic text-left">
-            <span>Assembleia Inteligente</span>
-            <span className="text-xs not-italic bg-emerald-500/20 px-2 py-0.5 rounded text-emerald-400">NOVO</span>
-          </Link>
           <button onClick={() => scrollToSection('beneficios')} className="text-2xl font-black text-white uppercase italic text-left">Diferenciais</button>
           <button onClick={() => scrollToSection('contato')} className="text-2xl font-black text-white uppercase italic text-left">Contato</button>
           <a href="https://vencerhub.fotto.com.br/" target="_blank" rel="noreferrer" onClick={() => setIsMenuOpen(false)} className="flex items-center gap-3 text-xl font-black text-amber-500 uppercase italic text-left">
@@ -181,7 +160,7 @@ function PublicLayout({
                <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary led-bold-text">Serviços</h4>
                <div className="flex flex-col gap-2.5">
                  {SERVICES_DATA.map((s) => (
-                   <Link key={s.id} to={`/servico/${s.id}`} className="text-xs font-bold text-zinc-400 hover:text-white transition-colors">
+                   <Link key={s.id} to={getServicePath(s)} className="text-xs font-bold text-zinc-400 hover:text-white transition-colors">
                      {s.title}
                    </Link>
                  ))}

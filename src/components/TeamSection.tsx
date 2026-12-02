@@ -18,8 +18,7 @@ const ceos = [
 
 const team = [
   { name: "Karolinny Ritz", role: "Social Media", image: "/team/Karol.jpg.jpeg" },
-  { name: "Nícolas Fernandes", role: "Videomaker & Fotógrafo", image: "/team/nicolas.jpeg" },
-  { name: "Ana Barsante", role: "Comercial", image: "/team/ANA.jpeg" }
+  { name: "Nícolas Fernandes", role: "Videomaker & Fotógrafo", image: "/team/nicolas.jpeg" }
 ];
 
 
@@ -57,7 +56,7 @@ export const TeamSection = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-zinc-400 text-lg md:text-xl leading-relaxed mt-8 font-medium uppercase tracking-wide"
           >
-            Mais do que uma produtora, somos profissionais dedicados a elevar o nível do seu negócio. Reunimos estrategistas, mentes criativas e técnicos de excelência para construir autoridade, posicionamento e resultados reais.
+            Somos uma equipe de estratégia, criação e técnica dedicada a eventos e transmissões, do planejamento à entrega.
           </motion.p>
         </div>
 

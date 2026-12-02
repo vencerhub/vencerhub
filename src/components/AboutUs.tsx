@@ -10,30 +10,30 @@ export const AboutUs = () => {
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           <div className="space-y-12">
             <div>
-              <p className="text-[10px] uppercase font-black tracking-[0.4em] text-amber-500 mb-4 led-warm-text">O Ecossistema</p>
+              <p className="text-[10px] uppercase font-black tracking-[0.4em] text-amber-500 mb-4 led-warm-text">Sobre a Vencer Hub</p>
               <h2 className="text-4xl md:text-6xl font-black text-white uppercase italic tracking-tighter leading-none">
-                Ecossistema <br/> <span className="gradient-text-premium not-italic">de Negócios.</span>
+                Eventos & <br/> <span className="gradient-text-premium not-italic">Transmissões.</span>
               </h2>
             </div>
             
             <p className="text-zinc-300 text-xl leading-relaxed font-medium uppercase tracking-tight">
-              A Vencer Hub é um ecossistema estratégico. Mergulhamos no seu modelo de negócio para criar audiovisual personalizado, conectando pessoas e escalando resultados físicos para o digital.
+              A Vencer Hub é especializada em eventos e transmissões. Cuidamos da comunicação e da cobertura do seu evento e, no nosso estúdio no Centro Histórico de Porto Alegre, produzimos podcasts, transmissões e conteúdo audiovisual.
             </p>
 
             <div className="grid grid-cols-2 gap-8">
               <div className="space-y-2 p-6 glass-card led-warm-glow hover:border-amber-500/30 transition-all border border-zinc-800">
                 <div className="flex items-center gap-2 text-amber-500 mb-2">
                   <Target className="w-5 h-5" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-white">Pragmatismo</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-white">Eventos</span>
                 </div>
-                <p className="text-[11px] text-zinc-400 font-bold uppercase leading-relaxed tracking-wider">Transformar visões em realidade digital com foco em faturamento.</p>
+                <p className="text-[11px] text-zinc-400 font-bold uppercase leading-relaxed tracking-wider">Site, landing page, captura, design e cobertura em foto, vídeo e drone.</p>
               </div>
               <div className="space-y-2 p-6 glass-card led-warm-glow hover:border-amber-500/30 transition-all border border-zinc-800">
                 <div className="flex items-center gap-2 text-amber-500 mb-2">
                   <Eye className="w-5 h-5" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-white">Posicionamento</span>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-white">Transmissões</span>
                 </div>
-                <p className="text-[11px] text-zinc-400 font-bold uppercase leading-relaxed tracking-wider">Acabar com o conteúdo amador e criar marcas que dominam seus nichos.</p>
+                <p className="text-[11px] text-zinc-400 font-bold uppercase leading-relaxed tracking-wider">Podcast, transmissão ao vivo, captação, edição e produção audiovisual.</p>
               </div>
             </div>
           </div>
