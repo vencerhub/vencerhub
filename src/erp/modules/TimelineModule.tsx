@@ -31,13 +31,13 @@ const EVENT_COLORS: Record<TimelineEventType, string> = {
   call: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400',
   message: 'bg-zinc-500/10 border-zinc-500/30 text-zinc-400',
   proposal: 'bg-amber-500/10 border-amber-500/30 text-amber-400',
-  contract: 'bg-[#22c55e]/10 border-[#22c55e]/30 text-[#22c55e]',
-  payment: 'bg-[#22c55e]/10 border-[#22c55e]/30 text-[#22c55e]',
+  contract: 'bg-[#06923B]/10 border-[#06923B]/30 text-[#06923B]',
+  payment: 'bg-[#06923B]/10 border-[#06923B]/30 text-[#06923B]',
   project: 'bg-blue-500/10 border-blue-500/30 text-blue-400',
   complaint: 'bg-red-500/10 border-red-500/30 text-red-400',
   rework: 'bg-orange-500/10 border-orange-500/30 text-orange-400',
   incident: 'bg-red-500/10 border-red-500/30 text-red-400',
-  renewal: 'bg-[#22c55e]/10 border-[#22c55e]/30 text-[#22c55e]',
+  renewal: 'bg-[#06923B]/10 border-[#06923B]/30 text-[#06923B]',
   cancellation: 'bg-red-500/10 border-red-500/30 text-red-400',
   nps: 'bg-purple-500/10 border-purple-500/30 text-purple-400',
   note: 'bg-zinc-500/10 border-zinc-500/30 text-zinc-400',
@@ -59,7 +59,7 @@ export function TimelineModule() {
       {/* Toolbar */}
       <div className="flex items-center gap-3 p-4 border-b border-white/5 bg-[#0d0d0d] flex-wrap">
         <div className="flex items-center gap-2 text-xs text-zinc-400">
-          <GitBranch className="w-4 h-4 text-[#22c55e]" />
+          <GitBranch className="w-4 h-4 text-[#06923B]" />
           <span className="font-semibold">Prontuário de Clientes</span>
         </div>
         <div className="flex gap-2 ml-auto">
@@ -83,7 +83,7 @@ export function TimelineModule() {
               <option key={k} value={k}>{v}</option>
             ))}
           </select>
-          <button className="flex items-center gap-1.5 bg-[#22c55e] text-black text-xs font-bold px-3 py-1.5 rounded-lg hover:brightness-110 transition-all">
+          <button className="flex items-center gap-1.5 bg-[#06923B] text-black text-xs font-bold px-3 py-1.5 rounded-lg hover:brightness-110 transition-all">
             <Plus className="w-3.5 h-3.5" /> Registrar
           </button>
         </div>

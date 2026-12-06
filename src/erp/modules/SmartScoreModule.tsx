@@ -133,7 +133,7 @@ export function SmartScoreModule() {
       <div className="bg-[#111111] border border-white/5 rounded-xl overflow-hidden">
         <div className="p-4 border-b border-white/5">
           <h3 className="text-xs font-black uppercase tracking-widest text-zinc-500 flex items-center gap-2">
-            <Star className="w-3.5 h-3.5 text-[#22c55e]" /> Critérios do Algoritmo
+            <Star className="w-3.5 h-3.5 text-[#06923B]" /> Critérios do Algoritmo
           </h3>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-5 divide-x divide-y divide-white/5">

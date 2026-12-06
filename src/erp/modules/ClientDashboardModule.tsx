@@ -21,7 +21,7 @@ function StatCard({ label, value, sub, color = 'default' }: { label: string; val
   return (
     <div className="bg-black/20 border border-white/5 rounded-xl p-4">
       <p className="text-[10px] text-zinc-500 uppercase tracking-wider">{label}</p>
-      <p className={`text-xl font-black mt-1 ${color === 'green' ? 'text-[#22c55e]' : color === 'red' ? 'text-red-400' : 'text-white'}`}>{value}</p>
+      <p className={`text-xl font-black mt-1 ${color === 'green' ? 'text-[#06923B]' : color === 'red' ? 'text-red-400' : 'text-white'}`}>{value}</p>
       {sub && <p className="text-[10px] text-zinc-600 mt-0.5">{sub}</p>}
     </div>
   );
@@ -51,7 +51,7 @@ export function ClientDashboardModule() {
     <div className="flex flex-col h-full">
       {/* Client Selector */}
       <div className="flex items-center gap-3 p-4 border-b border-white/5 bg-[#0d0d0d]">
-        <UserSquare2 className="w-4 h-4 text-[#22c55e]" />
+        <UserSquare2 className="w-4 h-4 text-[#06923B]" />
         <span className="text-xs font-semibold text-zinc-400">Dashboard do Cliente:</span>
         <select
           value={selectedId}
@@ -167,7 +167,7 @@ export function ClientDashboardModule() {
                       </div>
                       <div className="text-right">
                         <p className="text-xs font-bold text-white">{fmt(proj.revenue)}</p>
-                        <p className={`text-[10px] font-bold ${profit >= 0 ? 'text-[#22c55e]' : 'text-red-400'}`}>
+                        <p className={`text-[10px] font-bold ${profit >= 0 ? 'text-[#06923B]' : 'text-red-400'}`}>
                           {profit >= 0 ? '+' : ''}{fmt(profit)}
                         </p>
                       </div>

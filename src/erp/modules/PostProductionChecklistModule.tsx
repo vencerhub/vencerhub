@@ -14,7 +14,7 @@ function Rating({ label, value, onChange }: { label: string; value: number; onCh
             onClick={() => onChange(n as 1|2|3|4|5)}
             className={`w-7 h-7 rounded-lg text-xs font-bold transition-all ${
               n <= value
-                ? 'bg-[#22c55e] text-black'
+                ? 'bg-[#06923B] text-black'
                 : 'bg-white/5 text-zinc-500 hover:bg-white/10'
             }`}
           >
@@ -35,7 +35,7 @@ function Toggle({ label, value, onChange, inverted }: { label: string; value: bo
         onClick={() => onChange(!value)}
         className={`flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full transition-all border ${
           isPositive
-            ? 'bg-[#22c55e]/10 text-[#22c55e] border-[#22c55e]/20'
+            ? 'bg-[#06923B]/10 text-[#06923B] border-[#06923B]/20'
             : 'bg-red-500/10 text-red-400 border-red-500/20'
         }`}
       >
@@ -55,7 +55,7 @@ function NumberInput({ label, value, onChange, unit }: { label: string; value: n
           type="number"
           value={value}
           onChange={e => onChange(Number(e.target.value))}
-          className="w-16 bg-[#111111] border border-white/10 rounded-lg px-2 py-1 text-xs text-white text-right focus:outline-none focus:border-[#22c55e]/40"
+          className="w-16 bg-[#111111] border border-white/10 rounded-lg px-2 py-1 text-xs text-white text-right focus:outline-none focus:border-[#06923B]/40"
           min={0}
         />
         {unit && <span className="text-[10px] text-zinc-500">{unit}</span>}
@@ -112,8 +112,8 @@ export function PostProductionChecklistModule() {
   if (submitted) {
     return (
       <div className="flex flex-col items-center justify-center h-full gap-6">
-        <div className="w-16 h-16 rounded-full bg-[#22c55e]/10 border border-[#22c55e]/30 flex items-center justify-center">
-          <CheckCircle className="w-8 h-8 text-[#22c55e]" />
+        <div className="w-16 h-16 rounded-full bg-[#06923B]/10 border border-[#06923B]/30 flex items-center justify-center">
+          <CheckCircle className="w-8 h-8 text-[#06923B]" />
         </div>
         <div className="text-center">
           <h3 className="text-xl font-black text-white">Checklist Concluído!</h3>
@@ -128,7 +128,7 @@ export function PostProductionChecklistModule() {
         </div>
         <button
           onClick={() => { setSubmitted(false); setSelectedProjectId(''); setForm(defaultChecklist); }}
-          className="bg-[#22c55e] text-black text-xs font-bold px-6 py-2.5 rounded-lg hover:brightness-110 transition-all"
+          className="bg-[#06923B] text-black text-xs font-bold px-6 py-2.5 rounded-lg hover:brightness-110 transition-all"
         >
           Novo Checklist
         </button>
@@ -139,7 +139,7 @@ export function PostProductionChecklistModule() {
   return (
     <div className="flex flex-col h-full">
       <div className="p-4 border-b border-white/5 bg-[#0d0d0d] flex items-center gap-3">
-        <ClipboardCheck className="w-4 h-4 text-[#22c55e]" />
+        <ClipboardCheck className="w-4 h-4 text-[#06923B]" />
         <span className="text-xs font-bold text-white">Checklist Pós-Produção</span>
         <span className="text-[10px] text-zinc-500 ml-1">— Obrigatório para encerrar projetos</span>
         <div className="ml-auto">
@@ -206,7 +206,7 @@ export function PostProductionChecklistModule() {
             {/* Section: Estrutura */}
             <section className="bg-[#111111] border border-white/5 rounded-xl overflow-hidden">
               <div className="px-5 py-3 border-b border-white/5 flex items-center gap-2">
-                <CheckCircle className="w-4 h-4 text-[#22c55e]" />
+                <CheckCircle className="w-4 h-4 text-[#06923B]" />
                 <h3 className="text-xs font-black uppercase tracking-widest text-white">Estrutura</h3>
               </div>
               <div className="p-5 space-y-3">
@@ -253,21 +253,21 @@ export function PostProductionChecklistModule() {
             {/* Section: NPS */}
             <section className="bg-[#111111] border border-white/5 rounded-xl overflow-hidden">
               <div className="px-5 py-3 border-b border-white/5 flex items-center gap-2">
-                <Star className="w-4 h-4 text-[#22c55e]" />
+                <Star className="w-4 h-4 text-[#06923B]" />
                 <h3 className="text-xs font-black uppercase tracking-widest text-white">Feedback do Cliente</h3>
               </div>
               <div className="p-5 space-y-4">
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs text-zinc-400">NPS (0-10)</span>
-                    <span className={`text-sm font-black ${form.npsScore >= 9 ? 'text-[#22c55e]' : form.npsScore >= 7 ? 'text-amber-400' : 'text-red-400'}`}>
+                    <span className={`text-sm font-black ${form.npsScore >= 9 ? 'text-[#06923B]' : form.npsScore >= 7 ? 'text-amber-400' : 'text-red-400'}`}>
                       {form.npsScore}
                     </span>
                   </div>
                   <input
                     type="range" min={0} max={10} value={form.npsScore}
                     onChange={e => set('npsScore', Number(e.target.value))}
-                    className="w-full accent-[#22c55e]"
+                    className="w-full accent-[#06923B]"
                   />
                   <div className="flex justify-between text-[10px] text-zinc-600 mt-1">
                     <span>Detrator</span><span>Neutro</span><span>Promotor</span>
@@ -289,7 +289,7 @@ export function PostProductionChecklistModule() {
             {/* Submit */}
             <button
               onClick={handleSubmit}
-              className="w-full bg-[#22c55e] text-black font-black text-sm py-3.5 rounded-xl hover:brightness-110 transition-all flex items-center justify-center gap-2"
+              className="w-full bg-[#06923B] text-black font-black text-sm py-3.5 rounded-xl hover:brightness-110 transition-all flex items-center justify-center gap-2"
             >
               <CheckCircle className="w-4 h-4" />
               Concluir Projeto e Finalizar Checklist

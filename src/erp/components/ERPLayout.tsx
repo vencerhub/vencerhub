@@ -60,17 +60,17 @@ export function ERPLayout({ children }: ERPLayoutProps) {
         <div className="flex items-center justify-between p-4 border-b border-white/5 h-[72px]">
           {sidebarOpen && (
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 bg-[#22c55e] flex items-center justify-center -skew-x-12 shrink-0">
+              <div className="w-7 h-7 bg-[#06923B] flex items-center justify-center -skew-x-12 shrink-0">
                 <Zap className="w-4 h-4 text-black" />
               </div>
               <div>
                 <span className="font-black text-sm tracking-tight text-white uppercase italic">Vencer</span>
-                <span className="font-black text-sm text-[#22c55e] uppercase not-italic"> ERP</span>
+                <span className="font-black text-sm text-[#06923B] uppercase not-italic"> ERP</span>
               </div>
             </div>
           )}
           {!sidebarOpen && (
-            <div className="w-7 h-7 bg-[#22c55e] flex items-center justify-center -skew-x-12 mx-auto">
+            <div className="w-7 h-7 bg-[#06923B] flex items-center justify-center -skew-x-12 mx-auto">
               <Zap className="w-4 h-4 text-black" />
             </div>
           )}
@@ -99,11 +99,11 @@ export function ERPLayout({ children }: ERPLayoutProps) {
                 title={!sidebarOpen ? item.label : undefined}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition-all duration-150 group relative ${
                   isActive
-                    ? 'bg-[#22c55e]/10 text-[#22c55e] border border-[#22c55e]/20'
+                    ? 'bg-[#06923B]/10 text-[#06923B] border border-[#06923B]/20'
                     : 'text-zinc-400 hover:text-white hover:bg-white/5'
                 } ${!sidebarOpen ? 'justify-center px-2' : ''}`}
               >
-                <Icon className={`shrink-0 ${sidebarOpen ? 'w-4 h-4' : 'w-5 h-5'} ${isActive ? 'text-[#22c55e]' : ''}`} />
+                <Icon className={`shrink-0 ${sidebarOpen ? 'w-4 h-4' : 'w-5 h-5'} ${isActive ? 'text-[#06923B]' : ''}`} />
                 {sidebarOpen && (
                   <span className="text-xs font-semibold truncate flex-1">{item.label}</span>
                 )}
@@ -113,7 +113,7 @@ export function ERPLayout({ children }: ERPLayoutProps) {
                   </span>
                 )}
                 {sidebarOpen && isActive && !isUserMgmt && (
-                  <ChevronRight className="w-3 h-3 ml-auto shrink-0 text-[#22c55e]" />
+                  <ChevronRight className="w-3 h-3 ml-auto shrink-0 text-[#06923B]" />
                 )}
               </button>
             );
@@ -124,11 +124,11 @@ export function ERPLayout({ children }: ERPLayoutProps) {
         <div className={`border-t border-white/5 p-3 ${!sidebarOpen ? 'flex justify-center' : ''}`}>
           {sidebarOpen ? (
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-[#22c55e]/20 border border-[#22c55e]/40 flex items-center justify-center shrink-0 overflow-hidden">
+              <div className="w-8 h-8 rounded-full bg-[#06923B]/20 border border-[#06923B]/40 flex items-center justify-center shrink-0 overflow-hidden">
                 {state.user?.avatar ? (
                   <img src={state.user.avatar} alt={state.user.name} className="w-full h-full object-cover" />
                 ) : (
-                  <span className="text-[#22c55e] text-xs font-black">
+                  <span className="text-[#06923B] text-xs font-black">
                     {state.user?.name?.charAt(0).toUpperCase() || 'V'}
                   </span>
                 )}
@@ -156,10 +156,10 @@ export function ERPLayout({ children }: ERPLayoutProps) {
           <aside className="relative w-72 bg-[#111111] border-r border-white/5 flex flex-col h-full z-10">
             <div className="flex items-center justify-between p-4 border-b border-white/5 h-[72px]">
               <div className="flex items-center gap-2">
-                <div className="w-7 h-7 bg-[#22c55e] flex items-center justify-center -skew-x-12">
+                <div className="w-7 h-7 bg-[#06923B] flex items-center justify-center -skew-x-12">
                   <Zap className="w-4 h-4 text-black" />
                 </div>
-                <span className="font-black text-sm text-white uppercase italic">Vencer<span className="text-[#22c55e] not-italic"> ERP</span></span>
+                <span className="font-black text-sm text-white uppercase italic">Vencer<span className="text-[#06923B] not-italic"> ERP</span></span>
               </div>
               <button onClick={() => setMobileOpen(false)} className="text-zinc-500"><X className="w-5 h-5" /></button>
             </div>
@@ -171,7 +171,7 @@ export function ERPLayout({ children }: ERPLayoutProps) {
                 return (
                   <button key={item.id} onClick={() => setModule(item.id)}
                     className={`w-full flex items-center gap-3 px-3 py-3 rounded-lg text-left transition-all ${
-                      isActive ? 'bg-[#22c55e]/10 text-[#22c55e] border border-[#22c55e]/20' : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                      isActive ? 'bg-[#06923B]/10 text-[#06923B] border border-[#06923B]/20' : 'text-zinc-400 hover:text-white hover:bg-white/5'
                     }`}>
                     <Icon className="w-4 h-4 shrink-0" />
                     <span className="text-xs font-semibold flex-1">{item.label}</span>
@@ -180,15 +180,15 @@ export function ERPLayout({ children }: ERPLayoutProps) {
                         {pendingCount}
                       </span>
                     )}
-                    {isActive && <ChevronRight className="w-3 h-3 text-[#22c55e]" />}
+                    {isActive && <ChevronRight className="w-3 h-3 text-[#06923B]" />}
                   </button>
                 );
               })}
             </nav>
             <div className="border-t border-white/5 p-3">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-[#22c55e]/20 border border-[#22c55e]/40 flex items-center justify-center shrink-0">
-                  <span className="text-[#22c55e] text-xs font-black">{state.user?.name?.charAt(0).toUpperCase() || 'V'}</span>
+                <div className="w-8 h-8 rounded-full bg-[#06923B]/20 border border-[#06923B]/40 flex items-center justify-center shrink-0">
+                  <span className="text-[#06923B] text-xs font-black">{state.user?.name?.charAt(0).toUpperCase() || 'V'}</span>
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-bold text-white truncate">{state.user?.name}</p>
@@ -217,17 +217,17 @@ export function ERPLayout({ children }: ERPLayoutProps) {
           <div className="flex items-center gap-3">
             <button className="relative text-zinc-500 hover:text-white transition-colors">
               <Bell className="w-5 h-5" />
-              <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#22c55e] rounded-full" />
+              <span className="absolute -top-1 -right-1 w-2 h-2 bg-[#06923B] rounded-full" />
             </button>
             <button className="text-zinc-500 hover:text-white transition-colors">
               <Settings className="w-5 h-5" />
             </button>
             <div className="flex items-center gap-2 pl-3 border-l border-white/10">
-              <div className="w-7 h-7 rounded-full bg-[#22c55e]/20 border border-[#22c55e]/30 flex items-center justify-center overflow-hidden">
+              <div className="w-7 h-7 rounded-full bg-[#06923B]/20 border border-[#06923B]/30 flex items-center justify-center overflow-hidden">
                 {state.user?.avatar ? (
                   <img src={state.user.avatar} alt="" className="w-full h-full object-cover" />
                 ) : (
-                  <span className="text-[#22c55e] text-xs font-black">{state.user?.name?.charAt(0) || 'V'}</span>
+                  <span className="text-[#06923B] text-xs font-black">{state.user?.name?.charAt(0) || 'V'}</span>
                 )}
               </div>
               <span className="text-xs font-semibold text-zinc-300 hidden sm:block">{state.user?.name?.split(' ')[0] || 'Usuário'}</span>

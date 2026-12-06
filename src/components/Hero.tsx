@@ -7,18 +7,40 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Sparkles } from 'lucide-react';
 
+// Mosaico de bastidores: 3x2 no desktop, 2x3 no mobile.
+const MOSAIC = [
+  '/images/centro/_U1A1748.jpg',
+  '/images/centro/Mesasom.jpg',
+  '/images/centro/_U1A1744.jpg',
+  '/images/centro/_U1A1841.jpg',
+  '/images/centro/_U1A1790.jpg',
+  '/images/centro/_U1A1754.jpg',
+];
+
 export const Hero = ({ onOpenLead }: { onOpenLead?: () => void }) => {
   return (
     <section className="relative min-h-screen py-40 flex items-center justify-center overflow-hidden" id="hero">
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-[#050505] z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/70 to-[#050505] z-10" />
         <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/20 to-transparent mix-blend-overlay z-10" />
-        <img 
-          src="/images/centro/_U1A1790.jpg" 
-          alt="Estúdio Vencer Hub" 
-          className="w-full h-full object-cover filter contrast-125 saturate-50"
-          referrerPolicy="no-referrer"
-        />
+        <div className="grid h-full w-full grid-cols-2 grid-rows-3 md:grid-cols-3 md:grid-rows-2" role="img" aria-label="Bastidores do estúdio Vencer Hub: gravação de podcast, mesa de som e transmissão">
+          {MOSAIC.map((src, i) => (
+            <motion.div
+              key={src}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1.2, delay: i * 0.12 }}
+              className="relative overflow-hidden"
+            >
+              <img
+                src={src}
+                alt=""
+                className="h-full w-full object-cover filter brightness-[0.65] contrast-125 saturate-50"
+                referrerPolicy="no-referrer"
+              />
+            </motion.div>
+          ))}
+        </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-10 relative z-20 flex flex-col items-center text-center">

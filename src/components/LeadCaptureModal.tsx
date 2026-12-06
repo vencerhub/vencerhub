@@ -168,7 +168,7 @@ export const LeadCaptureModal = ({ isOpen, onClose }: { isOpen: boolean, onClose
                  </form>
                ) : (
                  <div className="text-center py-8 space-y-6">
-                   <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto shadow-[0_0_40px_rgba(34,197,94,0.5)]">
+                   <div className="w-20 h-20 bg-primary rounded-full flex items-center justify-center mx-auto shadow-[0_0_40px_rgba(6, 146, 59,0.5)]">
                      <Send className="w-10 h-10 text-black translate-x-1" />
                    </div>
                    <h4 className="text-2xl font-black uppercase italic text-white tracking-tighter">

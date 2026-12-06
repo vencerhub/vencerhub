@@ -143,8 +143,8 @@ Responda em português, seja objetivo e direto ao ponto. Cite dados específicos
       {/* Header */}
       <div className="flex items-center justify-between p-4 border-b border-white/5 bg-[#0d0d0d]">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-full bg-[#22c55e]/10 border border-[#22c55e]/20 flex items-center justify-center">
-            <Brain className="w-3.5 h-3.5 text-[#22c55e]" />
+          <div className="w-7 h-7 rounded-full bg-[#06923B]/10 border border-[#06923B]/20 flex items-center justify-center">
+            <Brain className="w-3.5 h-3.5 text-[#06923B]" />
           </div>
           <div>
             <span className="text-xs font-bold text-white">Assistente de Inteligência</span>
@@ -165,13 +165,13 @@ Responda em português, seja objetivo e direto ao ponto. Cite dados específicos
         {messages.map(msg => (
           <div key={msg.id} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
             {msg.role === 'assistant' && (
-              <div className="w-6 h-6 rounded-full bg-[#22c55e]/10 border border-[#22c55e]/20 flex items-center justify-center shrink-0 mr-2 mt-1">
-                <Sparkles className="w-3 h-3 text-[#22c55e]" />
+              <div className="w-6 h-6 rounded-full bg-[#06923B]/10 border border-[#06923B]/20 flex items-center justify-center shrink-0 mr-2 mt-1">
+                <Sparkles className="w-3 h-3 text-[#06923B]" />
               </div>
             )}
             <div className={`max-w-[80%] rounded-2xl px-4 py-3 text-xs leading-relaxed ${
               msg.role === 'user'
-                ? 'bg-[#22c55e]/10 border border-[#22c55e]/20 text-white rounded-tr-none'
+                ? 'bg-[#06923B]/10 border border-[#06923B]/20 text-white rounded-tr-none'
                 : 'bg-[#111111] border border-white/5 text-zinc-300 rounded-tl-none'
             }`}>
               {msg.content.split('\n').map((line, i) => {
@@ -194,14 +194,14 @@ Responda em português, seja objetivo e direto ao ponto. Cite dados específicos
 
         {loading && (
           <div className="flex justify-start">
-            <div className="w-6 h-6 rounded-full bg-[#22c55e]/10 border border-[#22c55e]/20 flex items-center justify-center shrink-0 mr-2 mt-1">
-              <Sparkles className="w-3 h-3 text-[#22c55e] animate-pulse" />
+            <div className="w-6 h-6 rounded-full bg-[#06923B]/10 border border-[#06923B]/20 flex items-center justify-center shrink-0 mr-2 mt-1">
+              <Sparkles className="w-3 h-3 text-[#06923B] animate-pulse" />
             </div>
             <div className="bg-[#111111] border border-white/5 rounded-2xl rounded-tl-none px-4 py-3">
               <div className="flex gap-1.5 items-center">
-                <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                <span className="w-1.5 h-1.5 bg-[#22c55e] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                <span className="w-1.5 h-1.5 bg-[#06923B] rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                <span className="w-1.5 h-1.5 bg-[#06923B] rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                <span className="w-1.5 h-1.5 bg-[#06923B] rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
               </div>
             </div>
           </div>
@@ -217,7 +217,7 @@ Responda em português, seja objetivo e direto ao ponto. Cite dados específicos
             key={q}
             onClick={() => sendMessage(q)}
             disabled={loading}
-            className="shrink-0 text-[10px] font-semibold text-zinc-400 bg-white/5 border border-white/8 px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 hover:border-[#22c55e]/30 transition-all disabled:opacity-50"
+            className="shrink-0 text-[10px] font-semibold text-zinc-400 bg-white/5 border border-white/8 px-3 py-1.5 rounded-full hover:text-white hover:bg-white/10 hover:border-[#06923B]/30 transition-all disabled:opacity-50"
           >
             {q}
           </button>
@@ -233,12 +233,12 @@ Responda em português, seja objetivo e direto ao ponto. Cite dados específicos
             onKeyDown={e => e.key === 'Enter' && !e.shiftKey && sendMessage()}
             placeholder="Pergunte sobre lucro, clientes, margens, gargalos..."
             disabled={loading}
-            className="flex-1 bg-[#111111] border border-white/8 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#22c55e]/40 disabled:opacity-50"
+            className="flex-1 bg-[#111111] border border-white/8 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#06923B]/40 disabled:opacity-50"
           />
           <button
             onClick={() => sendMessage()}
             disabled={loading || !input.trim()}
-            className="bg-[#22c55e] text-black p-2.5 rounded-xl hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+            className="bg-[#06923B] text-black p-2.5 rounded-xl hover:brightness-110 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
           >
             {loading ? <Loader className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
           </button>

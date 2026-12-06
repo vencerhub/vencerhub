@@ -8,7 +8,6 @@ import {
   Plane,
   Layout,
   MousePointerClick,
-  ClipboardList,
   Users,
   Scissors,
   Clapperboard
@@ -92,21 +91,6 @@ export const SERVICES_DATA: Service[] = [
       "Chamada Direta para Inscrição ou Contato",
       "Design Responsivo",
       "Integração com Formulários e WhatsApp"
-    ]
-  },
-  {
-    id: "captura",
-    category: "eventos",
-    title: "Captura",
-    shortDescription: "Captura de inscrições e contatos do público do evento.",
-    icon: ClipboardList,
-    tag: "Eventos",
-    image: "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1200&q=80",
-    fullDescription: "Montamos a estrutura de captura do seu evento: páginas e formulários para registrar inscrições e contatos do público, organizando as informações para a sua equipe.",
-    benefits: [
-      "Páginas e Formulários de Inscrição",
-      "Organização dos Contatos Recebidos",
-      "Integração com o Site ou a Landing Page do Evento"
     ]
   },
   {
@@ -392,5 +376,6 @@ export const getServicePath = (service: Service) => service.path ?? `/servico/${
 
 /** Endereços antigos que passaram a apontar para outro serviço. */
 export const SERVICE_ID_ALIASES: Record<string, string> = {
-  fotografia: 'cobertura-evento'
+  fotografia: 'cobertura-evento',
+  captura: 'landing-page'
 };

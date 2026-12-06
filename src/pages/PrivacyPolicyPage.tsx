@@ -15,8 +15,8 @@ export function PrivacyPolicyPage() {
           <ArrowLeft className="w-4 h-4" /> Voltar ao início
         </Link>
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#22c55e]/10 border border-[#22c55e]/30 flex items-center justify-center">
-            <ShieldCheck className="w-6 h-6 text-[#22c55e]" />
+          <div className="w-12 h-12 rounded-2xl bg-[#06923B]/10 border border-[#06923B]/30 flex items-center justify-center">
+            <ShieldCheck className="w-6 h-6 text-[#06923B]" />
           </div>
           <div>
             <h1 className="text-3xl md:text-4xl font-black text-white uppercase italic tracking-tight">
@@ -35,7 +35,7 @@ export function PrivacyPolicyPage() {
         {/* Section 1 */}
         <section className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 space-y-3">
           <h2 className="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
-            <span className="text-[#22c55e]">1.</span> Visão Geral e Compromisso
+            <span className="text-[#06923B]">1.</span> Visão Geral e Compromisso
           </h2>
           <p>
             A <strong>VENCER HUB CONEXOES & NEGOCIOS LTDA (CNPJ 47.915.570/0001-75)</strong> ("VENCER HUB", "nós"), operadora do sistema <strong>Vencer ERP</strong>, está profundamente comprometida com a privacidade, segurança e proteção dos dados pessoais de seus clientes, colaboradores e usuários.
@@ -48,7 +48,7 @@ export function PrivacyPolicyPage() {
         {/* Section 2 */}
         <section className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 space-y-3">
           <h2 className="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
-            <span className="text-[#22c55e]">2.</span> Dados Coletados e Integração Google OAuth
+            <span className="text-[#06923B]">2.</span> Dados Coletados e Integração Google OAuth
           </h2>
           <p>
             Ao utilizar o recurso <strong>"Entrar com o Google"</strong> no Vencer ERP, solicitamos acesso estritamente limitado aos dados básicos do seu perfil Google:
@@ -65,13 +65,13 @@ export function PrivacyPolicyPage() {
         </section>
 
         {/* Section 3 - Google Limited Use Notice */}
-        <section className="bg-[#22c55e]/5 border border-[#22c55e]/20 rounded-2xl p-6 space-y-3">
+        <section className="bg-[#06923B]/5 border border-[#06923B]/20 rounded-2xl p-6 space-y-3">
           <h2 className="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
-            <Lock className="w-4 h-4 text-[#22c55e]" />
-            <span className="text-[#22c55e]">3.</span> Política de Uso Limitado de Dados do Google (Limited Use Disclosure)
+            <Lock className="w-4 h-4 text-[#06923B]" />
+            <span className="text-[#06923B]">3.</span> Política de Uso Limitado de Dados do Google (Limited Use Disclosure)
           </h2>
           <p className="text-zinc-200">
-            O uso e a transferência para qualquer outro aplicativo das informações recebidas das APIs do Google por parte do <strong>Vencer ERP</strong> aderem estritamente à <strong><a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noreferrer" className="text-[#22c55e] underline font-bold">Política de Dados do Usuário dos Serviços de API do Google</a></strong>, incluindo os requisitos de Uso Limitado (Limited Use Requirements).
+            O uso e a transferência para qualquer outro aplicativo das informações recebidas das APIs do Google por parte do <strong>Vencer ERP</strong> aderem estritamente à <strong><a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noreferrer" className="text-[#06923B] underline font-bold">Política de Dados do Usuário dos Serviços de API do Google</a></strong>, incluindo os requisitos de Uso Limitado (Limited Use Requirements).
           </p>
           <ul className="list-disc pl-6 space-y-1.5 text-zinc-300">
             <li>Não utilizamos dados do Google para treinar modelos de inteligência artificial generativa de terceiros sem seu consentimento explícito.</li>
@@ -83,24 +83,24 @@ export function PrivacyPolicyPage() {
         {/* Section 4 */}
         <section className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 space-y-3">
           <h2 className="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
-            <span className="text-[#22c55e]">4.</span> Finalidade do Tratamento dos Dados
+            <span className="text-[#06923B]">4.</span> Finalidade do Tratamento dos Dados
           </h2>
           <p>Os dados pessoais coletados são utilizados exclusivamente para:</p>
           <div className="grid sm:grid-cols-2 gap-3 pt-2">
             <div className="bg-black/30 border border-zinc-800 rounded-xl p-3 flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#22c55e] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#06923B] shrink-0 mt-0.5" />
               <span className="text-xs">Autenticação e controle de acesso ao sistema Vencer ERP.</span>
             </div>
             <div className="bg-black/30 border border-zinc-800 rounded-xl p-3 flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#22c55e] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#06923B] shrink-0 mt-0.5" />
               <span className="text-xs">Gestão de permissões de perfil (Admin, Comercial, Produção, Gestão, Financeiro).</span>
             </div>
             <div className="bg-black/30 border border-zinc-800 rounded-xl p-3 flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#22c55e] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#06923B] shrink-0 mt-0.5" />
               <span className="text-xs">Execução de contratos e prestação dos serviços audiovisuais contratados.</span>
             </div>
             <div className="bg-black/30 border border-zinc-800 rounded-xl p-3 flex items-start gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#22c55e] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#06923B] shrink-0 mt-0.5" />
               <span className="text-xs">Atendimento às obrigações legais, fiscais e tributárias decorrentes das operações.</span>
             </div>
           </div>
@@ -109,7 +109,7 @@ export function PrivacyPolicyPage() {
         {/* Section 5 */}
         <section className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 space-y-3">
           <h2 className="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
-            <span className="text-[#22c55e]">5.</span> Compartilhamento e Não Comercialização de Dados
+            <span className="text-[#06923B]">5.</span> Compartilhamento e Não Comercialização de Dados
           </h2>
           <p>
             A VENCER HUB CONEXOES & NEGOCIOS LTDA (CNPJ 47.915.570/0001-75) <strong>NÃO vende, aluga, troca ou comercializa</strong> dados pessoais ou informações obtidas via Google OAuth em nenhuma hipótese.
@@ -122,7 +122,7 @@ export function PrivacyPolicyPage() {
         {/* Section 6 */}
         <section className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 space-y-3">
           <h2 className="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
-            <span className="text-[#22c55e]">6.</span> Armazenamento, Segurança e Retenção
+            <span className="text-[#06923B]">6.</span> Armazenamento, Segurança e Retenção
           </h2>
           <p>
             Adotamos medidas técnicas e organizacionais rígidas de segurança da informação, incluindo criptografia SSL/TLS em trânsito, controle estrito de acesso por perfil e monitoramento continuo contra acessos não autorizados.
@@ -135,7 +135,7 @@ export function PrivacyPolicyPage() {
         {/* Section 7 */}
         <section className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 space-y-3">
           <h2 className="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
-            <span className="text-[#22c55e]">7.</span> Direitos do Titular e Exclusão de Dados
+            <span className="text-[#06923B]">7.</span> Direitos do Titular e Exclusão de Dados
           </h2>
           <p>
             Em conformidade com o Artigo 18 da LGPD, você possui o direito de confirmar a existência de tratamento, acessar seus dados, solicitar correções ou exigir a <strong>eliminação completa dos seus dados pessoais</strong> de nossos sistemas.
@@ -151,14 +151,14 @@ export function PrivacyPolicyPage() {
         {/* Section 8 */}
         <section className="bg-zinc-900/40 border border-zinc-800 rounded-2xl p-6 space-y-3">
           <h2 className="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
-            <Mail className="w-4 h-4 text-[#22c55e]" />
-            <span className="text-[#22c55e]">8.</span> Contato do Encarregado de Dados (DPO)
+            <Mail className="w-4 h-4 text-[#06923B]" />
+            <span className="text-[#06923B]">8.</span> Contato do Encarregado de Dados (DPO)
           </h2>
           <p>Para dúvidas, solicitações ou exercício de direitos referentes à privacidade e proteção de dados:</p>
           <div className="bg-black/40 border border-zinc-800 rounded-xl p-4 text-xs space-y-1">
             <p className="font-bold text-white">VENCER HUB CONEXOES & NEGOCIOS LTDA (CNPJ 47.915.570/0001-75)</p>
             <p className="text-zinc-400">Endereço: R. dos Andradas, 1560, 7º Andar — Centro Histórico — Porto Alegre/RS — CEP 90020-010</p>
-            <p className="text-zinc-400">E-mail: <a href="mailto:vencerhub@gmail.com" className="text-[#22c55e] font-bold">vencerhub@gmail.com</a></p>
+            <p className="text-zinc-400">E-mail: <a href="mailto:vencerhub@gmail.com" className="text-[#06923B] font-bold">vencerhub@gmail.com</a></p>
             <p className="text-zinc-400">Telefone/WhatsApp: +55 51 99744-1369</p>
           </div>
         </section>

@@ -16,7 +16,7 @@ export const ROLE_COLORS: Record<ERPRole, string> = {
   admin: 'text-purple-400 bg-purple-500/10 border-purple-500/30',
   comercial: 'text-blue-400 bg-blue-500/10 border-blue-500/30',
   producao: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
-  gestao: 'text-[#22c55e] bg-[#22c55e]/10 border-[#22c55e]/30',
+  gestao: 'text-[#06923B] bg-[#06923B]/10 border-[#06923B]/30',
   financeiro: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
 };
 
@@ -73,7 +73,7 @@ export const USER_STATUS_LABELS: Record<UserStatus, string> = {
 
 export const USER_STATUS_COLORS: Record<UserStatus, string> = {
   pending: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
-  approved: 'text-[#22c55e] bg-[#22c55e]/10 border-[#22c55e]/30',
+  approved: 'text-[#06923B] bg-[#06923B]/10 border-[#06923B]/30',
   rejected: 'text-red-400 bg-red-500/10 border-red-500/30',
   suspended: 'text-zinc-400 bg-zinc-500/10 border-zinc-500/30',
 };

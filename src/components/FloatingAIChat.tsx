@@ -63,7 +63,7 @@ export const FloatingAIChat = () => {
     <>
       <button 
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[100] w-14 h-14 md:w-16 md:h-16 flex items-center justify-center rounded-full transition-all shadow-[0_0_20px_rgba(37,211,102,0.4)] hover:shadow-[0_0_40px_rgba(37,211,102,0.6)] hover:-translate-y-1 hover:scale-105 active:scale-95 bg-[#25D366] ${isOpen ? 'hidden' : 'block'}`}
+        className={`fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[100] w-14 h-14 md:w-16 md:h-16 flex items-center justify-center rounded-full transition-all shadow-[0_0_20px_rgba(6, 146, 59,0.4)] hover:shadow-[0_0_40px_rgba(6, 146, 59,0.6)] hover:-translate-y-1 hover:scale-105 active:scale-95 bg-[#06923B] ${isOpen ? 'hidden' : 'block'}`}
         title="Falar com o Vencedor (IA)"
       >
         <Bot className="text-white w-7 h-7 md:w-8 md:h-8" strokeWidth={2.5} />
@@ -75,12 +75,12 @@ export const FloatingAIChat = () => {
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
-            className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[110] w-[calc(100vw-3rem)] md:w-[400px] h-[550px] max-h-[80vh] flex flex-col bg-bg-dark border border-green-500/30 rounded-lg shadow-[0_0_50px_rgba(37,211,102,0.15)] overflow-hidden"
+            className="fixed bottom-6 right-6 md:bottom-8 md:right-8 z-[110] w-[calc(100vw-3rem)] md:w-[400px] h-[550px] max-h-[80vh] flex flex-col bg-bg-dark border border-primary/30 rounded-lg shadow-[0_0_50px_rgba(6, 146, 59,0.15)] overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-6 py-4 bg-zinc-900 border-b border-zinc-800">
                <div className="flex items-center gap-3">
-                 <div className="w-8 h-8 bg-[#25D366] rounded-full flex items-center justify-center">
+                 <div className="w-8 h-8 bg-[#06923B] rounded-full flex items-center justify-center">
                     <Bot className="w-5 h-5 text-white" />
                  </div>
                  <div>
@@ -99,9 +99,9 @@ export const FloatingAIChat = () => {
                  <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
                    <div className={`flex gap-3 max-w-[85%] ${m.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
                      <div className={`w-6 h-6 flex-shrink-0 flex items-center justify-center rounded-sm ${m.role === 'user' ? 'bg-zinc-800' : 'bg-transparent'}`}>
-                        {m.role === 'user' ? <User className="w-4 h-4 text-zinc-400" /> : <Bot className="w-4 h-4 text-[#25D366]" />}
+                        {m.role === 'user' ? <User className="w-4 h-4 text-zinc-400" /> : <Bot className="w-4 h-4 text-[#06923B]" />}
                      </div>
-                     <div className={`p-3 rounded-md text-sm font-medium leading-relaxed ${m.role === 'user' ? 'bg-zinc-800 text-white' : 'bg-[#25D366]/10 text-green-400 border border-[#25D366]/20'}`}>
+                     <div className={`p-3 rounded-md text-sm font-medium leading-relaxed ${m.role === 'user' ? 'bg-zinc-800 text-white' : 'bg-[#06923B]/10 text-primary border border-[#06923B]/20'}`}>
                         {m.role === 'user' ? (
                           m.content
                         ) : (
@@ -117,12 +117,12 @@ export const FloatingAIChat = () => {
                  <div className="flex justify-start">
                    <div className="flex gap-3 max-w-[85%]">
                      <div className="w-6 h-6 flex-shrink-0 flex items-center justify-center bg-transparent">
-                        <Bot className="w-4 h-4 text-[#25D366]" />
+                        <Bot className="w-4 h-4 text-[#06923B]" />
                      </div>
-                     <div className="p-4 rounded-md text-sm font-medium leading-relaxed bg-[#25D366]/10 border border-[#25D366]/20 flex gap-1">
-                        <span className="w-1.5 h-1.5 bg-[#25D366] rounded-full animate-bounce [animation-delay:-0.3s]"></span>
-                        <span className="w-1.5 h-1.5 bg-[#25D366] rounded-full animate-bounce [animation-delay:-0.15s]"></span>
-                        <span className="w-1.5 h-1.5 bg-[#25D366] rounded-full animate-bounce"></span>
+                     <div className="p-4 rounded-md text-sm font-medium leading-relaxed bg-[#06923B]/10 border border-[#06923B]/20 flex gap-1">
+                        <span className="w-1.5 h-1.5 bg-[#06923B] rounded-full animate-bounce [animation-delay:-0.3s]"></span>
+                        <span className="w-1.5 h-1.5 bg-[#06923B] rounded-full animate-bounce [animation-delay:-0.15s]"></span>
+                        <span className="w-1.5 h-1.5 bg-[#06923B] rounded-full animate-bounce"></span>
                      </div>
                    </div>
                  </div>
@@ -139,12 +139,12 @@ export const FloatingAIChat = () => {
                     onChange={(e) => setInputValue(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleSend()}
                     placeholder="Digite sua mensagem..."
-                    className="w-full bg-bg-dark border border-zinc-800 text-white text-sm px-4 py-3 pr-12 focus:outline-none focus:border-green-500 transition-colors placeholder:text-zinc-600 rounded-sm"
+                    className="w-full bg-bg-dark border border-zinc-800 text-white text-sm px-4 py-3 pr-12 focus:outline-none focus:border-primary transition-colors placeholder:text-zinc-600 rounded-sm"
                   />
                   <button 
                     onClick={handleSend}
                     disabled={!inputValue.trim() || isLoading}
-                    className="absolute right-2 text-[#25D366] hover:text-green-400 disabled:opacity-50 disabled:cursor-not-allowed transition-colors p-2"
+                    className="absolute right-2 text-[#06923B] hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors p-2"
                   >
                      <Send className="w-4 h-4" />
                   </button>

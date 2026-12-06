@@ -36,14 +36,14 @@ function DRESummary() {
   return (
     <div className="bg-[#111111] border border-white/5 rounded-xl overflow-hidden">
       <div className="p-4 border-b border-white/5 flex items-center gap-2">
-        <Receipt className="w-4 h-4 text-[#22c55e]" />
+        <Receipt className="w-4 h-4 text-[#06923B]" />
         <h3 className="text-xs font-black uppercase tracking-widest text-white">DRE Consolidado (Projetos Concluídos)</h3>
       </div>
       <div className="p-5">
         <div className="space-y-2">
           <div className="flex justify-between text-sm font-bold">
             <span className="text-white">Receita Total</span>
-            <span className="text-[#22c55e]">{fmt(totalRevenue)}</span>
+            <span className="text-[#06923B]">{fmt(totalRevenue)}</span>
           </div>
           <div className="h-px bg-white/5" />
           {(Object.entries(costBreakdown) as [string, number][])
@@ -63,7 +63,7 @@ function DRESummary() {
           <div className="flex justify-between text-base font-black pt-1">
             <span className="text-white">Lucro Líquido</span>
             <div className="text-right">
-              <span className={grossProfit >= 0 ? 'text-[#22c55e]' : 'text-red-400'}>{fmt(grossProfit)}</span>
+              <span className={grossProfit >= 0 ? 'text-[#06923B]' : 'text-red-400'}>{fmt(grossProfit)}</span>
               <span className="text-[10px] text-zinc-500 ml-2">Margem {margin.toFixed(1)}%</span>
             </div>
           </div>
@@ -78,9 +78,9 @@ function CatalogTab() {
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <h3 className="text-xs font-black uppercase tracking-widest text-zinc-500 flex items-center gap-2">
-          <BookOpen className="w-3.5 h-3.5 text-[#22c55e]" /> Catálogo de Serviços Vencer Hub
+          <BookOpen className="w-3.5 h-3.5 text-[#06923B]" /> Catálogo de Serviços Vencer Hub
         </h3>
-        <button className="flex items-center gap-1.5 bg-[#22c55e]/10 border border-[#22c55e]/20 text-[#22c55e] text-xs font-bold px-3 py-1.5 rounded-lg">
+        <button className="flex items-center gap-1.5 bg-[#06923B]/10 border border-[#06923B]/20 text-[#06923B] text-xs font-bold px-3 py-1.5 rounded-lg">
           <Plus className="w-3 h-3" /> Novo Serviço
         </button>
       </div>
@@ -92,7 +92,7 @@ function CatalogTab() {
                 <h4 className="text-sm font-bold text-white">{svc.name}</h4>
                 <p className="text-[11px] text-zinc-500 mt-0.5">{svc.description}</p>
               </div>
-              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${svc.active ? 'text-[#22c55e] bg-[#22c55e]/10 border-[#22c55e]/20' : 'text-zinc-500 bg-zinc-500/10 border-zinc-500/20'}`}>
+              <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${svc.active ? 'text-[#06923B] bg-[#06923B]/10 border-[#06923B]/20' : 'text-zinc-500 bg-zinc-500/10 border-zinc-500/20'}`}>
                 {svc.active ? 'Ativo' : 'Inativo'}
               </span>
             </div>
@@ -100,7 +100,7 @@ function CatalogTab() {
               {svc.packages.map(pkg => (
                 <div key={pkg.id} className="bg-black/20 border border-white/5 rounded-lg p-3">
                   <p className="text-xs font-bold text-white">{pkg.name}</p>
-                  <p className="text-sm font-black text-[#22c55e] mt-0.5">{fmtShort(pkg.price)}</p>
+                  <p className="text-sm font-black text-[#06923B] mt-0.5">{fmtShort(pkg.price)}</p>
                   <p className="text-[10px] text-zinc-600">{pkg.hoursIncluded}h incluídas</p>
                 </div>
               ))}
@@ -156,7 +156,7 @@ export function FinancialModule() {
             onClick={() => setActiveTab(tab.id as typeof activeTab)}
             className={`px-4 py-2 rounded-lg text-xs font-bold transition-all ${
               activeTab === tab.id
-                ? 'bg-[#22c55e]/10 text-[#22c55e] border border-[#22c55e]/20'
+                ? 'bg-[#06923B]/10 text-[#06923B] border border-[#06923B]/20'
                 : 'text-zinc-500 hover:text-white'
             }`}
           >
@@ -173,7 +173,7 @@ export function FinancialModule() {
                 <option value="expense">Despesas</option>
               </select>
               <button onClick={() => setShowForm(!showForm)}
-                className="flex items-center gap-1.5 bg-[#22c55e] text-black text-xs font-bold px-3 py-1.5 rounded-lg hover:brightness-110">
+                className="flex items-center gap-1.5 bg-[#06923B] text-black text-xs font-bold px-3 py-1.5 rounded-lg hover:brightness-110">
                 <Plus className="w-3.5 h-3.5" /> Lançamento
               </button>
             </>
@@ -185,7 +185,7 @@ export function FinancialModule() {
         <div className="flex flex-col h-full overflow-hidden">
           {/* Summary */}
           <div className="flex gap-4 px-4 py-3 border-b border-white/5 text-xs flex-wrap">
-            <span className="flex items-center gap-1.5 text-[#22c55e]">
+            <span className="flex items-center gap-1.5 text-[#06923B]">
               <ArrowUpRight className="w-3.5 h-3.5" />
               Recebido: <strong>{fmtShort(totalIncome)}</strong>
             </span>
@@ -197,7 +197,7 @@ export function FinancialModule() {
               Pendente: <strong>{fmtShort(pending)}</strong>
             </span>
             <span className="flex items-center gap-1.5 text-white ml-auto">
-              Saldo: <strong className={totalIncome - totalExpense >= 0 ? 'text-[#22c55e]' : 'text-red-400'}>{fmtShort(totalIncome - totalExpense)}</strong>
+              Saldo: <strong className={totalIncome - totalExpense >= 0 ? 'text-[#06923B]' : 'text-red-400'}>{fmtShort(totalIncome - totalExpense)}</strong>
             </span>
           </div>
 
@@ -226,7 +226,7 @@ export function FinancialModule() {
                 </select>
                 <div className="flex gap-2">
                   <button onClick={() => setShowForm(false)} className="flex-1 text-xs text-zinc-500 hover:text-white px-2 py-1.5 rounded-lg border border-white/5 transition-colors">✕</button>
-                  <button onClick={handleAdd} className="flex-1 bg-[#22c55e] text-black text-xs font-bold px-2 py-1.5 rounded-lg hover:brightness-110">Salvar</button>
+                  <button onClick={handleAdd} className="flex-1 bg-[#06923B] text-black text-xs font-bold px-2 py-1.5 rounded-lg hover:brightness-110">Salvar</button>
                 </div>
               </div>
             </div>
@@ -257,7 +257,7 @@ export function FinancialModule() {
                       <td className="px-3 py-3 text-zinc-400">{new Date(txn.date).toLocaleDateString('pt-BR')}</td>
                       <td className="px-3 py-3 hidden md:table-cell">
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
-                          txn.status === 'paid' ? 'text-[#22c55e] bg-[#22c55e]/10 border-[#22c55e]/20'
+                          txn.status === 'paid' ? 'text-[#06923B] bg-[#06923B]/10 border-[#06923B]/20'
                           : txn.status === 'pending' ? 'text-amber-400 bg-amber-500/10 border-amber-500/20'
                           : txn.status === 'overdue' ? 'text-red-400 bg-red-500/10 border-red-500/20'
                           : 'text-zinc-400 bg-zinc-500/10 border-zinc-500/20'
@@ -266,7 +266,7 @@ export function FinancialModule() {
                         </span>
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <span className={`font-black ${txn.type === 'income' ? 'text-[#22c55e]' : 'text-red-400'}`}>
+                        <span className={`font-black ${txn.type === 'income' ? 'text-[#06923B]' : 'text-red-400'}`}>
                           {txn.type === 'income' ? '+' : '-'}{fmtShort(txn.amount)}
                         </span>
                       </td>

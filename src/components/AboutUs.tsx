@@ -26,7 +26,7 @@ export const AboutUs = () => {
                   <Target className="w-5 h-5" />
                   <span className="text-[10px] font-black uppercase tracking-widest text-white">Eventos</span>
                 </div>
-                <p className="text-[11px] text-zinc-400 font-bold uppercase leading-relaxed tracking-wider">Site, landing page, captura, design e cobertura em foto, vídeo e drone.</p>
+                <p className="text-[11px] text-zinc-400 font-bold uppercase leading-relaxed tracking-wider">Site, landing page, design e cobertura em foto, vídeo e drone.</p>
               </div>
               <div className="space-y-2 p-6 glass-card led-warm-glow hover:border-amber-500/30 transition-all border border-zinc-800">
                 <div className="flex items-center gap-2 text-amber-500 mb-2">
@@ -42,8 +42,8 @@ export const AboutUs = () => {
              <div className="aspect-square bg-bg-dark border border-zinc-800 p-2 transform -rotate-2 hover:rotate-0 transition-all duration-700 led-warm-glow shadow-xl">
                <div className="absolute inset-0 bg-gradient-to-tr from-amber-500/10 to-transparent pointer-events-none z-20" />
                <img 
-                 src="/images/centro/_U1A1823.jpg" 
-                 alt="Estúdio Vencer Hub"
+                 src="/images/centro/_U1A1741.jpg"
+                 alt="Gravação de podcast com transmissão ao vivo no estúdio Vencer Hub"
                  className="w-full h-full object-cover relative z-10 transition-all duration-700 filter contrast-125"
                  referrerPolicy="no-referrer"
                />

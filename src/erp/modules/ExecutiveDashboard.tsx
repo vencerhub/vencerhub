@@ -13,7 +13,7 @@ function MetricCard({
   icon?: React.FC<{ className?: string }>; color?: 'green' | 'blue' | 'purple' | 'amber' | 'red'; size?: 'normal' | 'large';
 }) {
   const colorMap = {
-    green: 'text-[#22c55e] bg-[#22c55e]/10 border-[#22c55e]/20',
+    green: 'text-[#06923B] bg-[#06923B]/10 border-[#06923B]/20',
     blue: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
     purple: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
     amber: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
@@ -34,7 +34,7 @@ function MetricCard({
         {subtitle && <p className="text-xs text-zinc-500 mt-0.5">{subtitle}</p>}
       </div>
       {trend && (
-        <div className={`flex items-center gap-1 text-xs font-semibold ${trendUp ? 'text-[#22c55e]' : 'text-red-400'}`}>
+        <div className={`flex items-center gap-1 text-xs font-semibold ${trendUp ? 'text-[#06923B]' : 'text-red-400'}`}>
           {trendUp ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
           {trend}
         </div>
@@ -66,7 +66,7 @@ export function ExecutiveDashboard() {
   };
 
   const statusColors: Record<string, string> = {
-    completed: 'text-[#22c55e] bg-[#22c55e]/10',
+    completed: 'text-[#06923B] bg-[#06923B]/10',
     in_progress: 'text-blue-400 bg-blue-500/10',
     checklist_pending: 'text-amber-400 bg-amber-500/10',
     approved: 'text-purple-400 bg-purple-500/10',
@@ -84,8 +84,8 @@ export function ExecutiveDashboard() {
           <p className="text-xs text-zinc-500 mt-0.5">Visão em tempo real · {new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="flex items-center gap-1.5 text-xs text-[#22c55e] font-semibold bg-[#22c55e]/10 border border-[#22c55e]/20 px-3 py-1.5 rounded-full">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#22c55e] animate-pulse" />
+          <span className="flex items-center gap-1.5 text-xs text-[#06923B] font-semibold bg-[#06923B]/10 border border-[#06923B]/20 px-3 py-1.5 rounded-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#06923B] animate-pulse" />
             Ao vivo
           </span>
         </div>
@@ -94,7 +94,7 @@ export function ExecutiveDashboard() {
       {/* ── Financeiro ── */}
       <section>
         <h3 className="text-[11px] font-black uppercase tracking-widest text-zinc-500 mb-3 flex items-center gap-2">
-          <DollarSign className="w-3 h-3 text-[#22c55e]" /> Financeiro
+          <DollarSign className="w-3 h-3 text-[#06923B]" /> Financeiro
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           <MetricCard label="Receita do Mês" value={fmt(fm.monthRevenue)} icon={DollarSign} color="green" trend="+12% vs mês ant." trendUp />
@@ -109,7 +109,7 @@ export function ExecutiveDashboard() {
       {/* ── Produção ── */}
       <section>
         <h3 className="text-[11px] font-black uppercase tracking-widest text-zinc-500 mb-3 flex items-center gap-2">
-          <Briefcase className="w-3 h-3 text-[#22c55e]" /> Produção
+          <Briefcase className="w-3 h-3 text-[#06923B]" /> Produção
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           <MetricCard label="Em Andamento" value={pm.projectsInProgress} icon={Activity} color="blue" />
@@ -125,7 +125,7 @@ export function ExecutiveDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <section>
           <h3 className="text-[11px] font-black uppercase tracking-widest text-zinc-500 mb-3 flex items-center gap-2">
-            <Users className="w-3 h-3 text-[#22c55e]" /> Comercial
+            <Users className="w-3 h-3 text-[#06923B]" /> Comercial
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <MetricCard label="Leads" value={cm.leads} icon={Users} color="blue" />
@@ -139,7 +139,7 @@ export function ExecutiveDashboard() {
 
         <section>
           <h3 className="text-[11px] font-black uppercase tracking-widest text-zinc-500 mb-3 flex items-center gap-2">
-            <Star className="w-3 h-3 text-[#22c55e]" /> Qualidade
+            <Star className="w-3 h-3 text-[#06923B]" /> Qualidade
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <MetricCard label="NPS" value={qm.nps} icon={Star} color="green" size="large" />
@@ -158,7 +158,7 @@ export function ExecutiveDashboard() {
         <div className="bg-[#111111] border border-white/5 rounded-xl overflow-hidden">
           <div className="flex items-center justify-between p-4 border-b border-white/5">
             <h3 className="text-xs font-bold text-white uppercase tracking-wider">Projetos Recentes</h3>
-            <button onClick={() => dispatch({ type: 'SET_MODULE', payload: 'services' })} className="text-[11px] text-[#22c55e] font-semibold flex items-center gap-1 hover:underline">
+            <button onClick={() => dispatch({ type: 'SET_MODULE', payload: 'services' })} className="text-[11px] text-[#06923B] font-semibold flex items-center gap-1 hover:underline">
               Ver todos <ArrowRight className="w-3 h-3" />
             </button>
           </div>
@@ -190,7 +190,7 @@ export function ExecutiveDashboard() {
         <div className="bg-[#111111] border border-white/5 rounded-xl overflow-hidden">
           <div className="flex items-center justify-between p-4 border-b border-white/5">
             <h3 className="text-xs font-bold text-white uppercase tracking-wider">Top Clientes por LTV</h3>
-            <button onClick={() => dispatch({ type: 'SET_MODULE', payload: 'crm' })} className="text-[11px] text-[#22c55e] font-semibold flex items-center gap-1 hover:underline">
+            <button onClick={() => dispatch({ type: 'SET_MODULE', payload: 'crm' })} className="text-[11px] text-[#06923B] font-semibold flex items-center gap-1 hover:underline">
               Ver todos <ArrowRight className="w-3 h-3" />
             </button>
           </div>
@@ -224,7 +224,7 @@ export function ExecutiveDashboard() {
             <h3 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
               <AlertCircle className="w-3.5 h-3.5 text-red-400" /> Ocorrências Recentes
             </h3>
-            <button onClick={() => dispatch({ type: 'SET_MODULE', payload: 'incidents' })} className="text-[11px] text-[#22c55e] font-semibold flex items-center gap-1 hover:underline">
+            <button onClick={() => dispatch({ type: 'SET_MODULE', payload: 'incidents' })} className="text-[11px] text-[#06923B] font-semibold flex items-center gap-1 hover:underline">
               Ver todas <ArrowRight className="w-3 h-3" />
             </button>
           </div>

@@ -18,11 +18,11 @@ export function LegalModal({ isOpen, type, onClose }: LegalModalProps) {
         {/* Header */}
         <div className="p-6 border-b border-zinc-800 flex items-center justify-between bg-bg-dark">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#22c55e]/10 border border-[#22c55e]/20 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#06923B]/10 border border-[#06923B]/20 flex items-center justify-center">
               {isPrivacy ? (
-                <ShieldCheck className="w-5 h-5 text-[#22c55e]" />
+                <ShieldCheck className="w-5 h-5 text-[#06923B]" />
               ) : (
-                <FileText className="w-5 h-5 text-[#22c55e]" />
+                <FileText className="w-5 h-5 text-[#06923B]" />
               )}
             </div>
             <div>
@@ -89,7 +89,7 @@ export function LegalModal({ isOpen, type, onClose }: LegalModalProps) {
                   <li>Solicitar a eliminação de dados pessoais desnecessários ou excessivos.</li>
                 </ul>
                 <p className="pt-2">
-                  Para exercer qualquer um dos seus direitos, entre em contato através do e-mail: <strong className="text-[#22c55e]">vencerhub@gmail.com</strong>.
+                  Para exercer qualquer um dos seus direitos, entre em contato através do e-mail: <strong className="text-[#06923B]">vencerhub@gmail.com</strong>.
                 </p>
               </section>
             </>
@@ -137,7 +137,7 @@ export function LegalModal({ isOpen, type, onClose }: LegalModalProps) {
         <div className="p-4 border-t border-zinc-800 bg-bg-dark flex justify-end">
           <button
             onClick={onClose}
-            className="bg-[#22c55e] text-black font-black text-xs px-6 py-2.5 rounded-xl hover:brightness-110 transition-all"
+            className="bg-[#06923B] text-black font-black text-xs px-6 py-2.5 rounded-xl hover:brightness-110 transition-all"
           >
             Entendido
           </button>

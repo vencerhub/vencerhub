@@ -7,6 +7,10 @@ import { PainPoints } from './PainPoints';
 import { ServicesList } from './ServicesList';
 import { ContactSection } from './ContactSection';
 import { FAQ } from './FAQ';
+import { Portfolio } from './Portfolio';
+import { GuestsStrip } from './GuestsStrip';
+import { HowItWorks } from './HowItWorks';
+import { PhotoHighlight } from './PhotoHighlight';
 
 import { Camera } from 'lucide-react';
 
@@ -27,8 +31,17 @@ export const Home = ({ onOpenLead }: { onOpenLead?: () => void }) => {
       {/* Serviços: Eventos e Transmissões */}
       <ServicesList />
 
+      {/* Portfólio de vídeos (YouTube) */}
+      <Portfolio />
+
+      {/* Destaque: fotografia (Trabalhos Recentes) */}
+      <PhotoHighlight />
+
       {/* Banner do estúdio */}
       <PainPoints />
+
+      {/* Podcasts gravados no estúdio */}
+      <GuestsStrip />
 
       {/* DNA VencerHub */}
       <div className="bg-bg-card section-slant py-32 relative z-10">
@@ -37,6 +50,9 @@ export const Home = ({ onOpenLead }: { onOpenLead?: () => void }) => {
 
       {/* Equipe (abaixo do DNA VencerHub) */}
       <TeamSection />
+
+      {/* Como funciona */}
+      <HowItWorks onOpenLead={onOpenLead} />
 
       {/* Fotto Quick Access Banner */}
       <section className="py-12 bg-black border-t border-b border-amber-500/20 relative overflow-hidden">

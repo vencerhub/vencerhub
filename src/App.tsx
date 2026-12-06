@@ -85,7 +85,7 @@ const Navigation = ({ onOpenLead }: { onOpenLead?: () => void }) => {
           <button onClick={() => scrollToSection('contato')} className="text-[11px] font-bold text-secondary-text uppercase tracking-widest hover:text-primary transition-colors">Contato</button>
           <button 
             onClick={onOpenLead}
-            className="px-6 py-2 bg-primary text-black font-black text-[11px] uppercase tracking-widest hover:brightness-110 transition-all shadow-[0_0_20px_rgba(34,197,94,0.3)]"
+            className="px-6 py-2 bg-primary text-black font-black text-[11px] uppercase tracking-widest hover:brightness-110 transition-all shadow-[0_0_20px_rgba(6, 146, 59,0.3)]"
           >
             Quero vencer!
           </button>

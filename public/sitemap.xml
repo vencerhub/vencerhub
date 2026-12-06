@@ -19,12 +19,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://vencerhub.com/servico/captura</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://vencerhub.com/servico/identity</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>

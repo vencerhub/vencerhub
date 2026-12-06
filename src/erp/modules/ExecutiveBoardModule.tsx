@@ -12,7 +12,7 @@ function fmtFull(n: number) {
   return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 }
 
-function BarMini({ value, max, color = '#22c55e' }: { value: number; max: number; color?: string }) {
+function BarMini({ value, max, color = '#06923B' }: { value: number; max: number; color?: string }) {
   const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
   return (
     <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
@@ -89,7 +89,7 @@ export function ExecutiveBoardModule() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="text-xl font-black text-white flex items-center gap-2">
-            <BarChart3 className="w-5 h-5 text-[#22c55e]" /> Painel da Diretoria
+            <BarChart3 className="w-5 h-5 text-[#06923B]" /> Painel da Diretoria
           </h2>
           <p className="text-xs text-zinc-500 mt-0.5">Visão estratégica consolidada · Vencer Hub</p>
         </div>
@@ -99,12 +99,12 @@ export function ExecutiveBoardModule() {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="bg-[#111111] border border-white/5 rounded-xl p-5">
           <p className="text-[10px] text-zinc-500 uppercase tracking-wider">Receita Total</p>
-          <p className="text-2xl font-black text-[#22c55e] mt-1">{fmtFull(fm.monthRevenue)}</p>
+          <p className="text-2xl font-black text-[#06923B] mt-1">{fmtFull(fm.monthRevenue)}</p>
           <p className="text-[10px] text-zinc-600 mt-0.5">Mês corrente</p>
         </div>
         <div className="bg-[#111111] border border-white/5 rounded-xl p-5">
           <p className="text-[10px] text-zinc-500 uppercase tracking-wider">Lucro Líquido</p>
-          <p className={`text-2xl font-black mt-1 ${fm.netProfit >= 0 ? 'text-[#22c55e]' : 'text-red-400'}`}>{fmtFull(fm.netProfit)}</p>
+          <p className={`text-2xl font-black mt-1 ${fm.netProfit >= 0 ? 'text-[#06923B]' : 'text-red-400'}`}>{fmtFull(fm.netProfit)}</p>
           <p className="text-[10px] text-zinc-600 mt-0.5">Margem {fm.avgMargin}%</p>
         </div>
         <div className="bg-[#111111] border border-white/5 rounded-xl p-5">
@@ -115,7 +115,7 @@ export function ExecutiveBoardModule() {
         <div className="bg-[#111111] border border-white/5 rounded-xl p-5">
           <p className="text-[10px] text-zinc-500 uppercase tracking-wider">Forecast Mês</p>
           <p className="text-2xl font-black text-white mt-1">{fmtFull(fm.projectedProfit)}</p>
-          <p className="text-[10px] text-[#22c55e] mt-0.5">+10% projetado</p>
+          <p className="text-[10px] text-[#06923B] mt-0.5">+10% projetado</p>
         </div>
       </div>
 
@@ -123,7 +123,7 @@ export function ExecutiveBoardModule() {
         {/* Top Clients by Profit */}
         <div className="bg-[#111111] border border-white/5 rounded-xl overflow-hidden">
           <div className="p-4 border-b border-white/5 flex items-center gap-2">
-            <TrendingUp className="w-3.5 h-3.5 text-[#22c55e]" />
+            <TrendingUp className="w-3.5 h-3.5 text-[#06923B]" />
             <h3 className="text-xs font-black uppercase tracking-widest text-white">Top Clientes por Lucro</h3>
           </div>
           <div className="divide-y divide-white/5">
@@ -138,11 +138,11 @@ export function ExecutiveBoardModule() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className={`text-xs font-black ${c.profit >= 0 ? 'text-[#22c55e]' : 'text-red-400'}`}>{fmt(c.profit)}</p>
+                    <p className={`text-xs font-black ${c.profit >= 0 ? 'text-[#06923B]' : 'text-red-400'}`}>{fmt(c.profit)}</p>
                     <p className="text-[10px] text-zinc-600">Margem {c.margin.toFixed(0)}%</p>
                   </div>
                 </div>
-                <BarMini value={Math.abs(c.profit)} max={maxProfit} color={c.profit >= 0 ? '#22c55e' : '#ef4444'} />
+                <BarMini value={Math.abs(c.profit)} max={maxProfit} color={c.profit >= 0 ? '#06923B' : '#ef4444'} />
                 <div className="flex gap-3 mt-1.5 text-[10px] text-zinc-600">
                   <span>Receita: {fmt(c.revenue)}</span>
                   <span>·</span>
@@ -158,7 +158,7 @@ export function ExecutiveBoardModule() {
         {/* Service Performance */}
         <div className="bg-[#111111] border border-white/5 rounded-xl overflow-hidden">
           <div className="p-4 border-b border-white/5 flex items-center gap-2">
-            <DollarSign className="w-3.5 h-3.5 text-[#22c55e]" />
+            <DollarSign className="w-3.5 h-3.5 text-[#06923B]" />
             <h3 className="text-xs font-black uppercase tracking-widest text-white">Receita por Serviço</h3>
           </div>
           <div className="divide-y divide-white/5">
@@ -174,12 +174,12 @@ export function ExecutiveBoardModule() {
                   </div>
                   <div className="text-right">
                     <p className="text-xs font-black text-white">{fmt(s.revenue)}</p>
-                    <p className={`text-[10px] font-bold ${s.margin >= 40 ? 'text-[#22c55e]' : s.margin >= 20 ? 'text-amber-400' : 'text-red-400'}`}>
+                    <p className={`text-[10px] font-bold ${s.margin >= 40 ? 'text-[#06923B]' : s.margin >= 20 ? 'text-amber-400' : 'text-red-400'}`}>
                       Margem {s.margin.toFixed(0)}%
                     </p>
                   </div>
                 </div>
-                <BarMini value={s.revenue} max={maxSvcRevenue} color="#22c55e" />
+                <BarMini value={s.revenue} max={maxSvcRevenue} color="#06923B" />
               </div>
             )) : (
               <div className="text-center py-8 text-zinc-600 text-xs">
@@ -193,7 +193,7 @@ export function ExecutiveBoardModule() {
       {/* Cashflow Chart */}
       <div className="bg-[#111111] border border-white/5 rounded-xl overflow-hidden">
         <div className="p-4 border-b border-white/5 flex items-center gap-2">
-          <TrendingUp className="w-3.5 h-3.5 text-[#22c55e]" />
+          <TrendingUp className="w-3.5 h-3.5 text-[#06923B]" />
           <h3 className="text-xs font-black uppercase tracking-widest text-white">Fluxo de Caixa — Últimos 6 Meses</h3>
         </div>
         <div className="p-6">
@@ -202,7 +202,7 @@ export function ExecutiveBoardModule() {
               <div key={i} className="flex-1 flex flex-col items-center gap-1">
                 <div className="w-full flex gap-0.5 items-end h-24">
                   <div
-                    className="flex-1 bg-[#22c55e]/60 rounded-t-sm transition-all duration-700"
+                    className="flex-1 bg-[#06923B]/60 rounded-t-sm transition-all duration-700"
                     style={{ height: maxCashflow > 0 ? `${(d.income / maxCashflow) * 100}%` : '4px', minHeight: '4px' }}
                   />
                   <div
@@ -215,7 +215,7 @@ export function ExecutiveBoardModule() {
             ))}
           </div>
           <div className="flex gap-4 mt-3 text-[10px]">
-            <span className="flex items-center gap-1.5 text-zinc-500"><span className="w-2 h-2 rounded-sm bg-[#22c55e]/60" /> Receita</span>
+            <span className="flex items-center gap-1.5 text-zinc-500"><span className="w-2 h-2 rounded-sm bg-[#06923B]/60" /> Receita</span>
             <span className="flex items-center gap-1.5 text-zinc-500"><span className="w-2 h-2 rounded-sm bg-red-500/60" /> Despesas</span>
           </div>
         </div>

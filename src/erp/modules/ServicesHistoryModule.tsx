@@ -13,7 +13,7 @@ function fmt(n: number) {
 }
 
 const STATUS_COLORS: Record<string, string> = {
-  completed: 'text-[#22c55e] bg-[#22c55e]/10',
+  completed: 'text-[#06923B] bg-[#06923B]/10',
   in_progress: 'text-blue-400 bg-blue-500/10',
   checklist_pending: 'text-amber-400 bg-amber-500/10',
   approved: 'text-purple-400 bg-purple-500/10',
@@ -51,7 +51,7 @@ function ProjectRow({ project }: { project: Project }) {
             <p className="text-[10px] text-zinc-500">Receita</p>
           </div>
           <div className="text-right hidden md:block">
-            <p className={`text-xs font-bold ${grossProfit >= 0 ? 'text-[#22c55e]' : 'text-red-400'}`}>{fmt(grossProfit)}</p>
+            <p className={`text-xs font-bold ${grossProfit >= 0 ? 'text-[#06923B]' : 'text-red-400'}`}>{fmt(grossProfit)}</p>
             <p className="text-[10px] text-zinc-500">Lucro</p>
           </div>
           <div className="text-right hidden md:block">
@@ -94,7 +94,7 @@ function ProjectRow({ project }: { project: Project }) {
                 </div>
                 <div className="flex justify-between text-sm font-black">
                   <span className="text-white">Lucro Líquido</span>
-                  <span className={grossProfit >= 0 ? 'text-[#22c55e]' : 'text-red-400'}>{fmt(grossProfit)} ({margin}%)</span>
+                  <span className={grossProfit >= 0 ? 'text-[#06923B]' : 'text-red-400'}>{fmt(grossProfit)} ({margin}%)</span>
                 </div>
               </div>
             </div>
@@ -137,7 +137,7 @@ function ProjectRow({ project }: { project: Project }) {
               {project.nps !== undefined && (
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] text-zinc-500">NPS:</span>
-                  <span className={`text-sm font-black ${project.nps >= 9 ? 'text-[#22c55e]' : project.nps >= 7 ? 'text-amber-400' : 'text-red-400'}`}>
+                  <span className={`text-sm font-black ${project.nps >= 9 ? 'text-[#06923B]' : project.nps >= 7 ? 'text-amber-400' : 'text-red-400'}`}>
                     {project.nps}/10
                   </span>
                 </div>
@@ -158,7 +158,7 @@ function ProjectRow({ project }: { project: Project }) {
             {project.status === 'checklist_pending' && (
               <button
                 onClick={() => dispatch({ type: 'SET_MODULE', payload: 'checklist' })}
-                className="flex items-center gap-1.5 bg-[#22c55e]/10 border border-[#22c55e]/20 text-[#22c55e] text-xs font-bold px-3 py-2 rounded-lg hover:bg-[#22c55e]/20 transition-all"
+                className="flex items-center gap-1.5 bg-[#06923B]/10 border border-[#06923B]/20 text-[#06923B] text-xs font-bold px-3 py-2 rounded-lg hover:bg-[#06923B]/20 transition-all"
               >
                 <CheckCircle className="w-3.5 h-3.5" /> Preencher Checklist
               </button>
@@ -198,13 +198,13 @@ export function ServicesHistoryModule() {
       {/* Toolbar */}
       <div className="flex items-center gap-3 p-4 border-b border-white/5 bg-[#0d0d0d] flex-wrap">
         <div className="flex items-center gap-2 text-xs text-zinc-400">
-          <Briefcase className="w-4 h-4 text-[#22c55e]" />
+          <Briefcase className="w-4 h-4 text-[#06923B]" />
           <span className="font-semibold">{filtered.length} projetos</span>
         </div>
         <div className="flex gap-3 ml-auto flex-wrap">
           <div className="flex gap-4 text-xs hidden sm:flex">
             <span className="text-zinc-500">Receita: <span className="text-white font-bold">{fmt(totalRevenue)}</span></span>
-            <span className="text-zinc-500">Lucro: <span className={`font-bold ${totalProfit >= 0 ? 'text-[#22c55e]' : 'text-red-400'}`}>{fmt(totalProfit)}</span></span>
+            <span className="text-zinc-500">Lucro: <span className={`font-bold ${totalProfit >= 0 ? 'text-[#06923B]' : 'text-red-400'}`}>{fmt(totalProfit)}</span></span>
           </div>
           <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)}
             className="bg-[#111111] border border-white/8 rounded-lg px-3 py-1.5 text-xs text-zinc-300 focus:outline-none">

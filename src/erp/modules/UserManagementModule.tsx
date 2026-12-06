@@ -13,11 +13,11 @@ import { useUserMgmt } from '../context/ERPContext';
 function Avatar({ member, size = 'md' }: { member: ERPMember; size?: 'sm' | 'md' | 'lg' }) {
   const sizeClass = size === 'lg' ? 'w-12 h-12 text-base' : size === 'sm' ? 'w-7 h-7 text-xs' : 'w-9 h-9 text-sm';
   return (
-    <div className={`${sizeClass} rounded-full bg-[#22c55e]/10 border border-[#22c55e]/30 flex items-center justify-center overflow-hidden shrink-0`}>
+    <div className={`${sizeClass} rounded-full bg-[#06923B]/10 border border-[#06923B]/30 flex items-center justify-center overflow-hidden shrink-0`}>
       {member.avatar ? (
         <img src={member.avatar} alt={member.name} className="w-full h-full object-cover" />
       ) : (
-        <span className="font-black text-[#22c55e]">{member.name.charAt(0).toUpperCase()}</span>
+        <span className="font-black text-[#06923B]">{member.name.charAt(0).toUpperCase()}</span>
       )}
     </div>
   );
@@ -75,7 +75,7 @@ export function UserManagementModule() {
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-zinc-500" />
           <input value={search} onChange={e => setSearch(e.target.value)}
             placeholder="Buscar por nome ou e-mail..."
-            className="w-full bg-[#111111] border border-white/8 rounded-lg pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#22c55e]/40" />
+            className="w-full bg-[#111111] border border-white/8 rounded-lg pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#06923B]/40" />
         </div>
         <select value={statusFilter} onChange={e => setStatusFilter(e.target.value as UserStatus | 'all')}
           className="bg-[#111111] border border-white/8 rounded-lg px-3 py-2 text-xs text-zinc-300 focus:outline-none">
@@ -86,7 +86,7 @@ export function UserManagementModule() {
         </select>
         <div className="flex gap-3 text-xs text-zinc-500">
           <span><span className="text-white font-bold">{members.length}</span> total</span>
-          <span><span className="text-[#22c55e] font-bold">{members.filter(m => m.status === 'approved').length}</span> aprovados</span>
+          <span><span className="text-[#06923B] font-bold">{members.filter(m => m.status === 'approved').length}</span> aprovados</span>
           <span><span className="text-amber-400 font-bold">{pending.length}</span> pendentes</span>
         </div>
       </div>
@@ -146,7 +146,7 @@ export function UserManagementModule() {
                       {member.status === 'pending' && (
                         <>
                           <button onClick={() => { setApproveModal(member); setSelectedRole('producao'); }}
-                            className="flex items-center gap-1 bg-[#22c55e]/10 border border-[#22c55e]/20 text-[#22c55e] text-[10px] font-bold px-2.5 py-1.5 rounded-lg hover:bg-[#22c55e]/20 transition-all">
+                            className="flex items-center gap-1 bg-[#06923B]/10 border border-[#06923B]/20 text-[#06923B] text-[10px] font-bold px-2.5 py-1.5 rounded-lg hover:bg-[#06923B]/20 transition-all">
                             <CheckCircle className="w-3 h-3" /> Aprovar
                           </button>
                           <button onClick={() => setRejectModal(member)}
@@ -174,7 +174,7 @@ export function UserManagementModule() {
                       )}
                       {member.status === 'suspended' && (
                         <button onClick={() => approveMember(member.id, member.role || 'producao', currentUser?.name || 'Admin')}
-                          className="flex items-center gap-1 bg-[#22c55e]/10 border border-[#22c55e]/20 text-[#22c55e] text-[10px] font-bold px-2.5 py-1.5 rounded-lg hover:bg-[#22c55e]/20 transition-all">
+                          className="flex items-center gap-1 bg-[#06923B]/10 border border-[#06923B]/20 text-[#06923B] text-[10px] font-bold px-2.5 py-1.5 rounded-lg hover:bg-[#06923B]/20 transition-all">
                           <RefreshCw className="w-3 h-3" /> Reativar
                         </button>
                       )}
@@ -205,8 +205,8 @@ export function UserManagementModule() {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div className="bg-[#111111] border border-white/10 rounded-2xl p-6 w-full max-w-md space-y-5 shadow-2xl">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#22c55e]/10 border border-[#22c55e]/30 flex items-center justify-center">
-                <CheckCircle className="w-5 h-5 text-[#22c55e]" />
+              <div className="w-10 h-10 rounded-full bg-[#06923B]/10 border border-[#06923B]/30 flex items-center justify-center">
+                <CheckCircle className="w-5 h-5 text-[#06923B]" />
               </div>
               <div>
                 <h3 className="text-sm font-black text-white">Aprovar Acesso</h3>
@@ -255,7 +255,7 @@ export function UserManagementModule() {
                 Cancelar
               </button>
               <button onClick={handleApprove}
-                className="flex-1 bg-[#22c55e] text-black text-xs font-black px-4 py-2.5 rounded-xl hover:brightness-110 transition-all">
+                className="flex-1 bg-[#06923B] text-black text-xs font-black px-4 py-2.5 rounded-xl hover:brightness-110 transition-all">
                 Aprovar como {ROLE_LABELS[selectedRole]}
               </button>
             </div>

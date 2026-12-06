@@ -14,7 +14,7 @@ const IMPACT_COLORS: Record<IncidentImpact, string> = {
 const STATUS_COLORS: Record<IncidentStatus, string> = {
   open: 'text-red-400 bg-red-500/10 border-red-500/20',
   in_progress: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
-  resolved: 'text-[#22c55e] bg-[#22c55e]/10 border-[#22c55e]/20',
+  resolved: 'text-[#06923B] bg-[#06923B]/10 border-[#06923B]/20',
   closed: 'text-zinc-400 bg-zinc-500/10 border-zinc-500/20',
 };
 
@@ -90,7 +90,7 @@ export function IncidentsModule() {
             ))}
           </select>
           <button onClick={() => setShowForm(!showForm)}
-            className="flex items-center gap-1.5 bg-[#22c55e] text-black text-xs font-bold px-3 py-1.5 rounded-lg hover:brightness-110 transition-all">
+            className="flex items-center gap-1.5 bg-[#06923B] text-black text-xs font-bold px-3 py-1.5 rounded-lg hover:brightness-110 transition-all">
             <Plus className="w-3.5 h-3.5" /> Registrar
           </button>
         </div>
@@ -138,7 +138,7 @@ export function IncidentsModule() {
             </div>
             <div className="flex gap-2 justify-end">
               <button onClick={() => setShowForm(false)} className="text-xs text-zinc-500 hover:text-white px-3 py-1.5 transition-colors">Cancelar</button>
-              <button onClick={handleSubmit} className="bg-[#22c55e] text-black text-xs font-bold px-4 py-1.5 rounded-lg hover:brightness-110 transition-all">Salvar</button>
+              <button onClick={handleSubmit} className="bg-[#06923B] text-black text-xs font-bold px-4 py-1.5 rounded-lg hover:brightness-110 transition-all">Salvar</button>
             </div>
           </div>
         </div>
@@ -168,7 +168,7 @@ export function IncidentsModule() {
                   </div>
                   <p className="text-xs font-semibold text-white">{inc.description}</p>
                   {inc.solution && (
-                    <p className="text-[11px] text-[#22c55e] mt-1">→ {inc.solution}</p>
+                    <p className="text-[11px] text-[#06923B] mt-1">→ {inc.solution}</p>
                   )}
                   <div className="flex items-center gap-3 mt-2 text-[10px] text-zinc-600 flex-wrap">
                     <span>{inc.date}</span>
@@ -214,7 +214,7 @@ export function IncidentsModule() {
 
         {filtered.length === 0 && (
           <div className="text-center py-16 text-zinc-600">
-            <CheckCircle className="w-8 h-8 mx-auto mb-3 opacity-30 text-[#22c55e]" />
+            <CheckCircle className="w-8 h-8 mx-auto mb-3 opacity-30 text-[#06923B]" />
             <p className="text-sm">Nenhuma ocorrência registrada</p>
             <p className="text-xs mt-1">Sistema limpo! Excelente operação.</p>
           </div>

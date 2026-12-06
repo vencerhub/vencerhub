@@ -5,7 +5,7 @@ import type { Client, ClientStatus, ClientScore } from '../types/erpTypes';
 import { CLIENT_STATUS_LABELS, CLIENT_SCORE_LABELS, CLIENT_SCORE_LABELS as scoreLbl } from '../types/erpTypes';
 
 const STATUS_COLORS: Record<ClientStatus, string> = {
-  active: 'text-[#22c55e] bg-[#22c55e]/10 border-[#22c55e]/20',
+  active: 'text-[#06923B] bg-[#06923B]/10 border-[#06923B]/20',
   inactive: 'text-zinc-400 bg-zinc-500/10 border-zinc-500/20',
   lead: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
   prospect: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
@@ -57,7 +57,7 @@ export function CRMModule() {
               value={search}
               onChange={e => setSearch(e.target.value)}
               placeholder="Buscar cliente, empresa, segmento..."
-              className="w-full bg-[#111111] border border-white/8 rounded-lg pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#22c55e]/40"
+              className="w-full bg-[#111111] border border-white/8 rounded-lg pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-600 focus:outline-none focus:border-[#06923B]/40"
             />
           </div>
           <select
@@ -80,7 +80,7 @@ export function CRMModule() {
               <option key={s} value={s}>{scoreLbl[s]}</option>
             ))}
           </select>
-          <button className="flex items-center gap-1.5 bg-[#22c55e] text-black text-xs font-bold px-3 py-2 rounded-lg hover:brightness-110 transition-all shrink-0">
+          <button className="flex items-center gap-1.5 bg-[#06923B] text-black text-xs font-bold px-3 py-2 rounded-lg hover:brightness-110 transition-all shrink-0">
             <Plus className="w-3.5 h-3.5" /> Novo
           </button>
         </div>
@@ -88,7 +88,7 @@ export function CRMModule() {
         {/* Stats Row */}
         <div className="flex gap-4 px-4 py-2.5 border-b border-white/5 text-[11px] text-zinc-500">
           <span><span className="text-white font-bold">{filtered.length}</span> clientes</span>
-          <span><span className="text-[#22c55e] font-bold">{filtered.filter(c => c.status === 'active').length}</span> ativos</span>
+          <span><span className="text-[#06923B] font-bold">{filtered.filter(c => c.status === 'active').length}</span> ativos</span>
           <span><span className="text-amber-400 font-bold">{filtered.filter(c => c.score === 'premium').length}</span> premium</span>
           <span><span className="text-red-400 font-bold">{filtered.filter(c => c.score === 'risk').length}</span> risco</span>
         </div>
@@ -110,7 +110,7 @@ export function CRMModule() {
                 <tr
                   key={client.id}
                   onClick={() => setSelected(selected?.id === client.id ? null : client)}
-                  className={`cursor-pointer hover:bg-white/3 transition-colors ${selected?.id === client.id ? 'bg-[#22c55e]/5 border-l-2 border-[#22c55e]' : ''}`}
+                  className={`cursor-pointer hover:bg-white/3 transition-colors ${selected?.id === client.id ? 'bg-[#06923B]/5 border-l-2 border-[#06923B]' : ''}`}
                 >
                   <td className="px-4 py-3">
                     <div>
@@ -271,7 +271,7 @@ export function CRMModule() {
               </button>
               <button
                 onClick={() => dispatch({ type: 'SET_MODULE', payload: 'client-dashboard' })}
-                className="flex-1 bg-[#22c55e]/10 border border-[#22c55e]/20 text-[#22c55e] text-xs font-bold py-2.5 rounded-lg hover:bg-[#22c55e]/20 transition-all flex items-center justify-center gap-1.5"
+                className="flex-1 bg-[#06923B]/10 border border-[#06923B]/20 text-[#06923B] text-xs font-bold py-2.5 rounded-lg hover:bg-[#06923B]/20 transition-all flex items-center justify-center gap-1.5"
               >
                 Dashboard Completo
               </button>

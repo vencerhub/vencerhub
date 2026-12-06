@@ -37,7 +37,7 @@ function ERPLogin() {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white flex flex-col font-sans relative overflow-x-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-[#22c55e]/5 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#06923B]/5 via-transparent to-transparent pointer-events-none" />
 
       {/* Top Header */}
       <header className="max-w-6xl mx-auto w-full flex items-center justify-between py-6 px-6 border-b border-white/5 relative z-10">
@@ -56,7 +56,7 @@ function ERPLogin() {
         
         {/* Seção 1: Sobre o Aplicativo */}
         <section className="space-y-6 max-w-3xl">
-          <div className="inline-flex items-center gap-2 bg-[#22c55e]/10 border border-[#22c55e]/20 text-[#22c55e] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 bg-[#06923B]/10 border border-[#06923B]/20 text-[#06923B] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
             <Zap className="w-3.5 h-3.5" /> Sobre o Aplicativo
           </div>
           <h1 className="text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
@@ -80,7 +80,7 @@ function ERPLogin() {
         {/* Seção 2: Funcionalidades */}
         <section className="space-y-8">
           <h2 className="text-2xl font-black text-white flex items-center gap-3">
-            <Building2 className="w-6 h-6 text-[#22c55e]" /> Funcionalidades
+            <Building2 className="w-6 h-6 text-[#06923B]" /> Funcionalidades
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
@@ -91,8 +91,8 @@ function ERPLogin() {
               { title: "Controle de Clientes", desc: "Histórico completo de serviços e análise de score." },
               { title: "Autenticação Google OAuth", desc: "Login seguro, criptografado e integrado." }
             ].map((feature, i) => (
-              <div key={i} className="bg-[#111111] border border-white/5 hover:border-[#22c55e]/30 transition-colors p-6 rounded-2xl flex flex-col gap-3">
-                <CheckCircle2 className="w-5 h-5 text-[#22c55e]" />
+              <div key={i} className="bg-[#111111] border border-white/5 hover:border-[#06923B]/30 transition-colors p-6 rounded-2xl flex flex-col gap-3">
+                <CheckCircle2 className="w-5 h-5 text-[#06923B]" />
                 <h3 className="font-bold text-white text-sm">{feature.title}</h3>
                 <p className="text-xs text-zinc-500">{feature.desc}</p>
               </div>
@@ -104,21 +104,21 @@ function ERPLogin() {
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-[#111111] border border-white/5 rounded-3xl p-8 lg:p-12">
           <div className="space-y-8">
             <h2 className="text-2xl font-black text-white flex items-center gap-3">
-              <Lock className="w-6 h-6 text-[#22c55e]" /> Autenticação
+              <Lock className="w-6 h-6 text-[#06923B]" /> Autenticação
             </h2>
             <div className="space-y-5 text-sm text-zinc-400 leading-relaxed">
               <p>O acesso ao <strong>Vencer HUB</strong> exige validação de identidade segura corporativa.</p>
               <ul className="space-y-4">
                 <li className="flex items-start gap-3 text-xs md:text-sm">
-                  <ShieldCheck className="w-5 h-5 text-[#22c55e] shrink-0" /> 
+                  <ShieldCheck className="w-5 h-5 text-[#06923B] shrink-0" /> 
                   <span>O login Google é utilizado apenas para autenticação e verificação de identidade.</span>
                 </li>
                 <li className="flex items-start gap-3 text-xs md:text-sm">
-                  <ShieldCheck className="w-5 h-5 text-[#22c55e] shrink-0" /> 
+                  <ShieldCheck className="w-5 h-5 text-[#06923B] shrink-0" /> 
                   <span>Nenhum dado da conta Google é compartilhado com terceiros ou utilizado para outros fins.</span>
                 </li>
                 <li className="flex items-start gap-3 text-xs md:text-sm">
-                  <ShieldCheck className="w-5 h-5 text-[#22c55e] shrink-0" /> 
+                  <ShieldCheck className="w-5 h-5 text-[#06923B] shrink-0" /> 
                   <span>Apenas nome, email e foto são utilizados para identificação visual e nominal do usuário logado no painel.</span>
                 </li>
               </ul>
