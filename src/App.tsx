@@ -179,25 +179,27 @@ function PublicLayout({
                  ))}
                </div>
             </div>
-            <div className="space-y-4 text-xs font-bold text-zinc-400">
-               <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary led-bold-text">Localização</h4>
-               <p className="uppercase tracking-tight leading-relaxed">R. dos Andradas, 1560, 7º Andar <br/> Centro Histórico, Porto Alegre - RS</p>
-            </div>
-            <div className="space-y-4 text-xs font-bold text-zinc-400">
-               <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary led-bold-text">Contato</h4>
-               <div className="flex flex-col gap-3">
-                 <p className="tracking-tight leading-relaxed">vencerhub@gmail.com</p>
-                 <a href="https://www.instagram.com/vencerhub/" target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
-                    <Instagram className="w-4 h-4 text-primary" />
-                    <span className="uppercase tracking-wider">@vencerhub</span>
-                 </a>
-               </div>
-               <div className="mt-4 space-y-2">
-                 <p className="uppercase tracking-tight leading-relaxed">+55 51 99744-1369</p>
-                 <a href="https://wa.me/5551997441369" target="_blank" rel="noreferrer" className="inline-flex bg-[#25D366] text-white px-3 py-1.5 rounded-md text-[10px] hover:bg-[#1ebe57] transition-colors font-black uppercase tracking-wider items-center gap-1.5">
-                   <MessageCircle className="w-3.5 h-3.5" /> FALE CONOSCO
-                 </a>
-               </div>
+            <div className="space-y-10">
+              <div className="space-y-4 text-xs font-bold text-zinc-400">
+                 <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary led-bold-text">Contato</h4>
+                 <div className="flex flex-col gap-3">
+                   <p className="tracking-tight leading-relaxed">vencerhub@gmail.com</p>
+                   <a href="https://www.instagram.com/vencerhub/" target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
+                      <Instagram className="w-4 h-4 text-primary" />
+                      <span className="uppercase tracking-wider">@vencerhub</span>
+                   </a>
+                 </div>
+                 <div className="mt-4 space-y-2">
+                   <p className="uppercase tracking-tight leading-relaxed">+55 51 99744-1369</p>
+                   <a href="https://wa.me/5551997441369" target="_blank" rel="noreferrer" className="inline-flex bg-[#25D366] text-white px-3 py-1.5 rounded-md text-[10px] hover:bg-[#1ebe57] transition-colors font-black uppercase tracking-wider items-center gap-1.5">
+                     <MessageCircle className="w-3.5 h-3.5" /> FALE CONOSCO
+                   </a>
+                 </div>
+              </div>
+              <div className="space-y-4 text-xs font-bold text-zinc-400">
+                 <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary led-bold-text">Localização</h4>
+                 <p className="uppercase tracking-tight leading-relaxed">R. dos Andradas, 1560, 7º Andar <br/> Centro Histórico, Porto Alegre - RS</p>
+              </div>
             </div>
           </div>
         </div>
